@@ -177,7 +177,7 @@ const StickyBackButton = ({ to, onClick }: { to?: string, onClick?: () => void }
 
 const Hero = () => {
   return (
-    <section id="about" className="px-4 md:px-16 pt-24 md:pt-28 pb-16 relative text-white bg-[#061011]">
+    <section id="about" className="px-4 md:px-16 pt-24 md:pt-28 pb-16 relative text-white bg-black/90 backdrop-blur-md">
       {/* Hero Badge & Main Title */}
       <div className="max-w-5xl mx-auto text-center mb-12 space-y-4">
         <motion.div
@@ -749,7 +749,7 @@ const BentralWidget = ({ scriptUrl, height = '1200px' }: { scriptUrl: string, he
     };
   }, [scriptUrl, height]);
 
-  return <div ref={containerRef} id="booking-widget" className="bentral-container w-full mt-8 overflow-hidden rounded-2xl bg-white" />;
+  return <div ref={containerRef} id="booking-widget" className="bentral-container w-full mt-8 overflow-hidden rounded-2xl bg-[#091718] border border-white/10" />;
 };
 
 const ExpandableDescription = ({ description }: { description: string }) => {

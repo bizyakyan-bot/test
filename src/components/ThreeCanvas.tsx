@@ -23,8 +23,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({ currentSection }) => {
     const height = (containerRef.current.clientHeight || window.innerHeight) || 600;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#061011');
-    scene.fog = new THREE.FogExp2('#061011', 0.015);
+    scene.background = new THREE.Color('#000000');
+    scene.fog = new THREE.FogExp2('#000000', 0.015);
 
     const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
     
@@ -35,7 +35,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({ currentSection }) => {
     let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
-      renderer.setClearColor('#061011', 1);
+      renderer.setClearColor('#000000', 1);
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.shadowMap.enabled = true;
@@ -375,7 +375,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({ currentSection }) => {
   return (
     <div 
       ref={containerRef} 
-      className="fixed inset-0 w-full h-full -z-10 bg-[#061011] overflow-hidden pointer-events-none"
+      className="fixed inset-0 w-full h-full -z-10 bg-black overflow-hidden pointer-events-none"
       id="three-3d-background-canvas"
     />
   );
