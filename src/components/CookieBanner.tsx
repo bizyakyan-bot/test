@@ -15,7 +15,7 @@ export const CookieBanner = () => {
 
   useEffect(() => {
     // Check if consent decision was already saved
-    const savedConsent = localStorage.getItem('bzc_cookie_consent');
+    const savedConsent = localStorage.getItem('socavalley_cookie_consent');
     if (!savedConsent) {
       // Show banner after 1 second for smooth entrance
       const timer = setTimeout(() => setShowBanner(true), 1000);
@@ -25,19 +25,19 @@ export const CookieBanner = () => {
 
   const handleAcceptAll = () => {
     const consentObj = { necessary: true, analytics: true, marketing: true, timestamp: new Date().toISOString() };
-    localStorage.setItem('bzc_cookie_consent', JSON.stringify(consentObj));
+    localStorage.setItem('socavalley_cookie_consent', JSON.stringify(consentObj));
     setShowBanner(false);
   };
 
   const handleAcceptNecessary = () => {
     const consentObj = { necessary: true, analytics: false, marketing: false, timestamp: new Date().toISOString() };
-    localStorage.setItem('bzc_cookie_consent', JSON.stringify(consentObj));
+    localStorage.setItem('socavalley_cookie_consent', JSON.stringify(consentObj));
     setShowBanner(false);
   };
 
   const handleSaveCustom = () => {
     const consentObj = { ...preferences, timestamp: new Date().toISOString() };
-    localStorage.setItem('bzc_cookie_consent', JSON.stringify(consentObj));
+    localStorage.setItem('socavalley_cookie_consent', JSON.stringify(consentObj));
     setShowBanner(false);
   };
 

@@ -91,24 +91,10 @@ const Navbar = ({
                   : "hover:text-emerald-400 hover:scale-105 transition-all text-white/80 hover:text-white"
               }
             >
-              {link.isSpecial && <ShoppingBag size={14} className="text-emerald-400" />}
+              {link.isSpecial && <Tag size={14} className="text-emerald-400" />}
               {link.name}
             </Link>
           ))}
-
-          {onOpenCart && cartCount !== undefined && cartCount > 0 && (
-            <button
-              onClick={onOpenCart}
-              className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-2"
-              title="Košarica"
-            >
-              <ShoppingCart size={15} />
-              <span>Košarica</span>
-              <span className="bg-emerald-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full">
-                {cartCount}
-              </span>
-            </button>
-          )}
         </div>
       </div>
 
@@ -3428,9 +3414,6 @@ const Home = ({
         <section id="izdelki" className="scroll-mt-24">
           <ShopSection
             onOpenProductDetail={onOpenProductDetail}
-            onAddToCart={onAddToCart}
-            cartItemsCount={totalCartItems}
-            onOpenCart={onOpenCart}
           />
         </section>
       </ScrollReveal>
@@ -3687,16 +3670,6 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
         product={selectedProduct}
         isOpen={isDetailOpen}
         onClose={() => setIsDetailOpen(false)}
-        onAddToCart={handleAddToCart}
-      />
-
-      <CartModal
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cart={cart}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={handleClearCart}
       />
 
       <ExperienceInquiryModal

@@ -454,14 +454,14 @@ export const EBikeBookingSystem: React.FC<EBikeBookingSystemProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 border border-emerald-500/30">
-              <Zap size={13} /> Automatic E-Bike Rental & Owner Portal
+              <Zap size={13} /> Hišna Flota E-Koles • Soca Valley Hub
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-white tracking-tight">
-            Reserve & Manage Alpine E-Bikes
+            Rezervacija Alpine E-Koles
           </h2>
           <p className="text-slate-400 text-sm mt-1">
-            Real-time automated inventory, rider height tuning, and complete owner reservation management.
+            Enostaven najem in rezervacija vrhunskih Bosch E-koles za goste Soca Valley Hub.
           </p>
         </div>
 

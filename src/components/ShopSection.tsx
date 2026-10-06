@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShoppingBag, ShoppingCart, Check, X, Tag, SlidersHorizontal, ArrowRight, Truck, ShieldCheck, RefreshCw, Heart, Plus, Minus, Info } from 'lucide-react';
-import { shopProducts, ShopProduct, SAMPLE_INITIAL_SHOP_ORDERS } from '../data';
-import { ShopOrder } from '../types';
-import { saveShopOrderToFirebase } from '../lib/firebaseService';
-import { sendOrderEmailNotification } from '../lib/sendEmail';
+import { Tag, Check, X, Truck, ShieldCheck, Info } from 'lucide-react';
+import { shopProducts, ShopProduct } from '../data';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './ScrollEffects';
-
 
 export interface CartItem {
   product: ShopProduct;
@@ -41,64 +37,24 @@ const handleProductImgError = (e: React.SyntheticEvent<HTMLImageElement, Event>)
 
 export const ShopSection = ({ 
   onOpenProductDetail, 
-  onAddToCart,
-  cartItemsCount,
-  onOpenCart
 }: { 
   onOpenProductDetail: (product: ShopProduct) => void;
-  onAddToCart: (product: ShopProduct, color: string, size: string, qty: number) => void;
-  cartItemsCount: number;
-  onOpenCart: () => void;
+  onAddToCart?: any;
+  cartItemsCount?: number;
+  onOpenCart?: any;
 }) => {
   const [activeCategory, setActiveCategory] = useState<'all' | 't-shirts' | 'caps'>('all');
-  const [addedToast, setAddedToast] = useState<string | null>(null);
 
   const filteredProducts = shopProducts.filter(product => {
     if (activeCategory === 'all') return true;
     return product.category === activeCategory;
   });
 
-  const handleQuickAdd = (e: React.MouseEvent, product: ShopProduct) => {
-    e.stopPropagation();
-    const defaultColor = product.colors[0]?.name || 'Standard';
-    const defaultSize = product.sizes[0] || 'M';
-    onAddToCart(product, defaultColor, defaultSize, 1);
-
-    setAddedToast(`Added to cart: ${product.name}`);
-    setTimeout(() => {
-      setAddedToast(null);
-    }, 3000);
-  };
-
   return (
-    <section id="shop" className="py-28 px-4 md:px-16 bg-gradient-to-b from-[#061011] via-[#081719] to-[#050d0e] relative border-t border-emerald-500/10 text-white overflow-hidden">
-      {/* Decorative ambient lighting glow */}
+    <section id="izdelki" className="py-28 px-4 md:px-16 bg-gradient-to-b from-[#061011] via-[#081719] to-[#050d0e] relative border-t border-emerald-500/10 text-white overflow-hidden scroll-mt-24">
+      {/* Ambient lighting glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-teal-500/10 blur-[100px] rounded-full pointer-events-none" />
-
-      {/* Floating Toast Notification when items added */}
-      <AnimatePresence>
-        {addedToast && (
-          <motion.div
-            key="added-toast"
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="fixed bottom-8 right-8 z-[120] bg-emerald-500 text-slate-950 font-bold px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md border border-emerald-300/40"
-          >
-            <div className="bg-slate-950/20 p-2 rounded-full">
-              <Check size={18} className="text-slate-950" />
-            </div>
-            <span className="text-sm font-semibold">{addedToast}</span>
-            <button 
-              onClick={onOpenCart}
-              className="ml-2 underline text-xs uppercase tracking-wider hover:opacity-80"
-            >
-              View Cart ({cartItemsCount})
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <div className="max-w-7xl mx-auto space-y-12 relative z-10">
         {/* Section Header */}
@@ -114,7 +70,7 @@ export const ShopSection = ({
               Naši <span className="text-emerald-400 glow-text-emerald">Izdelki</span>
             </h2>
             <p className="text-slate-300 max-w-2xl text-base md:text-lg font-light leading-relaxed">
-              Ekskluzivni spominki, oblačila in kape Soca Valley Hub (1st & 2nd Edition), ki jih gosti lahko kupijo neposredno v objektu ali na recepciji.
+              Ekskluzivni spominki, oblačila in kape Soca Valley Hub (1st & 2nd Edition), ki jih gosti lahko kupijo neposredno v objektu ali pri gostitelju.
             </p>
           </div>
 
@@ -134,7 +90,7 @@ export const ShopSection = ({
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
             >
-              All ({shopProducts.length})
+              Vsi izdelki ({shopProducts.length})
             </button>
             <button
               onClick={() => setActiveCategory('t-shirts')}
@@ -144,7 +100,7 @@ export const ShopSection = ({
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
             >
-              T-Shirts ({shopProducts.filter(p => p.category === 't-shirts').length})
+              Majice ({shopProducts.filter(p => p.category === 't-shirts').length})
             </button>
             <button
               onClick={() => setActiveCategory('caps')}
@@ -154,16 +110,16 @@ export const ShopSection = ({
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
             >
-              Caps ({shopProducts.filter(p => p.category === 'caps').length})
+              Kape ({shopProducts.filter(p => p.category === 'caps').length})
             </button>
           </div>
 
           <div className="hidden lg:flex items-center gap-6 text-xs text-slate-400 font-medium">
             <span className="flex items-center gap-2">
-              <Truck size={14} className="text-emerald-400" /> Worldwide Delivery & Free Local Pickup in Bovec
+              <Truck size={14} className="text-emerald-400" /> Osebni prevzem in pomerjanje v Čezsoči / Bovec
             </span>
             <span className="flex items-center gap-2">
-              <ShieldCheck size={14} className="text-emerald-400" /> 100% Organic Cotton & Premium Quality
+              <ShieldCheck size={14} className="text-emerald-400" /> 100% Organski bombaž in vrhunska izdelava
             </span>
           </div>
         </ScrollReveal>
@@ -193,25 +149,25 @@ export const ShopSection = ({
                   <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
                     {product.isBestseller && (
                       <span className="bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
-                        Bestseller
+                        Priljubljeno
                       </span>
                     )}
                     {product.isNew && (
                       <span className="bg-teal-400 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
-                        New
+                        Novo
                       </span>
                     )}
                   </div>
 
-                  {/* J.Bizjak Stamp Badge */}
+                  {/* Stamp Badge */}
                   <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/20 p-1.5 rounded-full shadow-md">
-                    <img src="/IMG_9899.png" alt="J.Bizjak Logo" className="w-6 h-6 object-contain" />
+                    <img src="/IMG_9899.png" alt="Soca Valley Hub Logo" className="w-6 h-6 object-contain" />
                   </div>
 
                   {/* Quick view hover button overlay */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-xs">
                     <span className="bg-white/90 text-slate-950 font-bold text-xs uppercase tracking-widest px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all">
-                      <Info size={14} /> Quick View
+                      <Info size={14} /> Poglej Podrobnosti
                     </span>
                   </div>
                 </div>
@@ -220,7 +176,7 @@ export const ShopSection = ({
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold tracking-widest text-emerald-400 uppercase bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20">
-                      {product.category === 't-shirts' ? 'T-Shirt' : 'Cap'}
+                      {product.category === 't-shirts' ? 'Majica' : 'Kapa'}
                     </span>
                     <span className="text-xl font-extrabold text-white">
                       €{product.price.toFixed(2)}
@@ -238,7 +194,7 @@ export const ShopSection = ({
                   {/* Color Swatches preview & Sizes */}
                   <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] uppercase font-semibold text-slate-400 mr-1">Colors:</span>
+                      <span className="text-[10px] uppercase font-semibold text-slate-400 mr-1">Barve:</span>
                       {product.colors.map((c, idx) => (
                         <span
                           key={idx}
@@ -279,14 +235,14 @@ export const ShopSection = ({
               <img src="/IMG_9899.png" alt="Soca Valley Hub Logo" className="w-8 h-8 object-contain" />
             </div>
             <div>
-              <h4 className="font-heading text-lg font-bold text-white uppercase">Nakup v objektu ali pri recepciji</h4>
+              <h4 className="font-heading text-lg font-bold text-white uppercase">Nakup neposredno v objektu ali pri gostitelju</h4>
               <p className="text-slate-300 text-sm font-light">
-                Izdelki in kape Soca Valley Hub so za goste na voljo neposredno v objektu. Povprašajte pri gostitelju.
+                Izdelki, majice in kape Soca Valley Hub so za goste na voljo za nakup ali pomerjanje neposredno med vašim bivanjem. Povprašajte gostitelja.
               </p>
             </div>
           </div>
           <div className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
-            <Check size={16} /> Na voljo za goste
+            <Check size={16} /> Na voljo v objektu
           </div>
         </div>
       </div>
@@ -298,18 +254,15 @@ export const ProductDetailModal = ({
   product,
   isOpen,
   onClose,
-  onAddToCart
 }: {
   product: ShopProduct | null;
   isOpen: boolean;
   onClose: () => void;
-  onAddToCart: (product: ShopProduct, color: string, size: string, qty: number) => void;
+  onAddToCart?: any;
 }) => {
   const [selectedImage, setSelectedImage] = useState<string>(product?.images?.[0] || '');
   const [selectedColor, setSelectedColor] = useState<string>(product?.colors?.[0]?.name || '');
   const [selectedSize, setSelectedSize] = useState<string>(product?.sizes?.[0] || '');
-  const [quantity, setQuantity] = useState<number>(1);
-  const [addedSuccess, setAddedSuccess] = useState<boolean>(false);
 
   // Sync defaults when product changes
   React.useEffect(() => {
@@ -317,21 +270,10 @@ export const ProductDetailModal = ({
       setSelectedImage(product.images[0] || '');
       setSelectedColor(product.colors[0]?.name || '');
       setSelectedSize(product.sizes[0] || '');
-      setQuantity(1);
-      setAddedSuccess(false);
     }
   }, [product]);
 
   if (!product) return null;
-
-  const handleAdd = () => {
-    onAddToCart(product, selectedColor, selectedSize, quantity);
-    setAddedSuccess(true);
-    setTimeout(() => {
-      setAddedSuccess(false);
-      onClose();
-    }, 1200);
-  };
 
   const activeImageSrc = selectedImage || product.images[0] || undefined;
 
@@ -376,7 +318,7 @@ export const ProductDetailModal = ({
                 />
                 <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-2">
                   <img src="/IMG_9899.png" alt="Logo" className="w-5 h-5 object-contain" />
-                  <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">J.Bizjak Official</span>
+                  <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Soca Valley Hub</span>
                 </div>
               </div>
 
@@ -404,7 +346,7 @@ export const ProductDetailModal = ({
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-xs font-bold tracking-widest text-emerald-400 uppercase bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                      {product.category === 't-shirts' ? 'T-Shirt' : 'Cap'}
+                      {product.category === 't-shirts' ? 'Majica' : 'Kapa'}
                     </span>
                     <span className="text-xs text-slate-400">SKU: {product.id}</span>
                   </div>
@@ -423,7 +365,7 @@ export const ProductDetailModal = ({
                 {/* Color Selection */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex justify-between">
-                    <span>Select Color:</span>
+                    <span>Izbira barve:</span>
                     <span className="text-emerald-400 font-semibold">{selectedColor}</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -450,7 +392,7 @@ export const ProductDetailModal = ({
                 {/* Size Selection */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex justify-between">
-                    <span>Select Size:</span>
+                    <span>Izbira velikosti:</span>
                     <span className="text-emerald-400 font-semibold">{selectedSize}</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -472,7 +414,7 @@ export const ProductDetailModal = ({
 
                 {/* Features list */}
                 <div className="space-y-2 pt-2 border-t border-white/10">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">Product Highlights:</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">Značilnosti izdelka:</h4>
                   <ul className="grid grid-cols-1 gap-1.5 text-xs text-slate-300">
                     {product.features.map((feat, idx) => (
                       <li key={idx} className="flex items-center gap-2">
@@ -491,14 +433,14 @@ export const ProductDetailModal = ({
                   <div className="space-y-1">
                     <p className="font-bold text-white uppercase tracking-wider">Na voljo neposredno v objektu</p>
                     <p className="text-slate-300 leading-relaxed font-light">
-                      Ta izdelek lahko kupite ali pomerite neposredno med svojim bivanjem v Soca Valley Hub. Povprašajte pri recepciji ali kontaktirajte gostitelja.
+                      Ta izdelek lahko pomerite ali kupite neposredno med vašim bivanjem v Soca Valley Hub. Za nakup stopite v stik z gostiteljem.
                     </p>
                   </div>
                 </div>
 
                 <button
                   onClick={onClose}
-                  className="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest bg-white/10 hover:bg-white/20 text-white transition-all border border-white/10"
+                  className="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-lg"
                 >
                   Zapri
                 </button>
@@ -511,396 +453,4 @@ export const ProductDetailModal = ({
   );
 };
 
-export const CartModal = ({
-  isOpen,
-  onClose,
-  cart,
-  onUpdateQty,
-  onRemoveItem,
-  onClearCart
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  cart: CartItem[];
-  onUpdateQty: (index: number, delta: number) => void;
-  onRemoveItem: (index: number) => void;
-  onClearCart: () => void;
-}) => {
-  const [checkoutStep, setCheckoutStep] = useState<'cart' | 'form' | 'success'>('cart');
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    address: '',
-    deliveryMethod: 'bovec-pickup', // 'bovec-pickup' | 'postal-delivery'
-    notes: ''
-  });
-
-  const totalAmount = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-
-  const handleSubmitOrder = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Create new order record for owner portal
-    const newOrder: ShopOrder = {
-      id: 'shop-order-' + Date.now(),
-      orderRef: 'SO-' + Math.floor(1000 + Math.random() * 9000),
-      customerName: formData.fullName,
-      customerEmail: formData.email,
-      customerPhone: formData.phone,
-      deliveryMethod: formData.deliveryMethod as any,
-      shippingAddress: formData.deliveryMethod === 'postal-delivery' ? formData.address : undefined,
-      notes: formData.notes,
-      items: cart.map(item => ({
-        productId: item.product.id,
-        productName: item.product.name,
-        selectedColor: item.selectedColor,
-        selectedSize: item.selectedSize,
-        quantity: item.quantity,
-        unitPrice: item.product.price,
-        image: item.product.images[0]
-      })),
-      totalAmount: totalAmount + (formData.deliveryMethod === 'postal-delivery' ? 3.9 : 0),
-      status: 'pending',
-      createdAt: new Date().toISOString()
-    };
-
-    saveShopOrderToFirebase(newOrder);
-    sendOrderEmailNotification('shop_order', newOrder);
-
-    try {
-      const saved = localStorage.getItem('ebike_shop_orders');
-      const existing: ShopOrder[] = saved ? JSON.parse(saved) : SAMPLE_INITIAL_SHOP_ORDERS;
-      localStorage.setItem('ebike_shop_orders', JSON.stringify([newOrder, ...existing]));
-    } catch (err) {
-      console.error('Failed to save shop order:', err);
-    }
-
-    setCheckoutStep('success');
-  };
-
-
-  const handleFinish = () => {
-    onClearCart();
-    setCheckoutStep('cart');
-    onClose();
-  };
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          key="cart-modal-wrapper"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[120] flex items-center justify-center p-4"
-        >
-          <div
-            onClick={onClose}
-            className="absolute inset-0 bg-black/80 backdrop-blur-md"
-          />
-
-          <motion.div
-            key="cart-modal-card"
-            initial={{ opacity: 0, x: 50, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 50, scale: 0.95 }}
-            className="relative w-full max-w-2xl glass-panel-heavy border border-white/10 rounded-3xl shadow-3xl overflow-hidden max-h-[90vh] flex flex-col text-white z-10"
-          >
-            {/* Modal Header */}
-            <div className="p-6 border-b border-white/10 flex items-center justify-between bg-slate-900/60">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400">
-                  <ShoppingBag size={20} />
-                </div>
-                <div>
-                  <h3 className="font-heading text-xl font-bold uppercase tracking-tight text-white">
-                    {checkoutStep === 'cart' && 'Your Cart'}
-                    {checkoutStep === 'form' && 'Checkout / Order'}
-                    {checkoutStep === 'success' && 'Order Received'}
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    J.Bizjak Official Soča Valley Gear
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={onClose}
-                className="p-2 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6 overflow-y-auto space-y-6 flex-1">
-              {checkoutStep === 'cart' && (
-                <>
-                  {cart.length === 0 ? (
-                    <div className="py-16 text-center space-y-4">
-                      <div className="w-16 h-16 bg-white/5 border border-white/10 rounded-full flex items-center justify-center mx-auto text-slate-400">
-                        <ShoppingBag size={32} />
-                      </div>
-                      <p className="text-slate-300 font-medium text-lg">Your cart is empty.</p>
-                      <p className="text-slate-400 text-xs max-w-xs mx-auto">
-                        Explore our t-shirts and caps catalog and add items to your cart.
-                      </p>
-                      <button
-                        onClick={onClose}
-                        className="mt-2 bg-emerald-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs uppercase tracking-widest hover:bg-emerald-400 transition-all"
-                      >
-                        Back to Shop
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {cart.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/50 border border-white/10 hover:border-white/20 transition-all"
-                        >
-                          <img
-                            src={item.product.images[0]}
-                            alt={item.product.name}
-                            className="w-16 h-16 object-cover rounded-xl border border-white/10 flex-shrink-0"
-                            onError={handleProductImgError}
-                          />
-
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-bold text-sm text-white truncate">{item.product.name}</h4>
-                            <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
-                              <span>Color: <strong className="text-slate-200">{item.selectedColor}</strong></span>
-                              <span>•</span>
-                              <span>Size: <strong className="text-slate-200">{item.selectedSize}</strong></span>
-                            </div>
-                            <div className="text-sm font-bold text-emerald-400 mt-1">
-                              €{(item.product.price * item.quantity).toFixed(2)}
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-xl p-1">
-                            <button
-                              onClick={() => onUpdateQty(idx, -1)}
-                              className="p-1 hover:bg-white/10 rounded text-slate-300"
-                            >
-                              <Minus size={12} />
-                            </button>
-                            <span className="px-2 font-mono font-bold text-xs">{item.quantity}</span>
-                            <button
-                              onClick={() => onUpdateQty(idx, 1)}
-                              className="p-1 hover:bg-white/10 rounded text-slate-300"
-                            >
-                              <Plus size={12} />
-                            </button>
-                          </div>
-
-                          <button
-                            onClick={() => onRemoveItem(idx)}
-                            className="p-2 text-slate-500 hover:text-red-400 transition-colors"
-                            title="Remove"
-                          >
-                            <X size={16} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
-
-              {checkoutStep === 'form' && (
-                <form id="order-form" onSubmit={handleSubmitOrder} className="space-y-4">
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl text-xs text-emerald-300 flex items-center gap-3">
-                    <Info size={20} className="flex-shrink-0" />
-                    <span>
-                      Your request will be submitted for local pickup in Bovec or mail delivery. You will receive an email confirmation with full details.
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.fullName}
-                        onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="e.g. John Smith"
-                        className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={e => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="john@example.com"
-                        className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                        Phone Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+386 40 123 456"
-                        className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                        Fulfillment Method
-                      </label>
-                      <select
-                        value={formData.deliveryMethod}
-                        onChange={e => setFormData({ ...formData, deliveryMethod: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
-                      >
-                        <option value="bovec-pickup">Local Pickup in Bovec / Čezsoča (Free)</option>
-                        <option value="postal-delivery">Postal Mail Delivery (+€3.90)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {formData.deliveryMethod === 'postal-delivery' && (
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                        Shipping Address *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.address}
-                        onChange={e => setFormData({ ...formData, address: e.target.value })}
-                        placeholder="Street, House Number, Postal Code & City, Country"
-                        className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
-                      />
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                      Notes or Special Requests (Optional)
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={formData.notes}
-                      onChange={e => setFormData({ ...formData, notes: e.target.value })}
-                      placeholder="Any specific requests regarding your stay or pickup..."
-                      className="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
-                    />
-                  </div>
-                </form>
-              )}
-
-              {checkoutStep === 'success' && (
-                <div className="py-8 text-center space-y-6">
-                  <div className="w-20 h-20 bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(16,185,129,0.3)]">
-                    <Check size={40} />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h4 className="font-heading text-2xl font-bold uppercase tracking-tight text-white">Thank You for Your Order!</h4>
-                    <p className="text-slate-300 text-sm max-w-md mx-auto">
-                      Your order request for official J.Bizjak apparel has been submitted successfully.
-                    </p>
-                  </div>
-
-                  <div className="glass-panel p-6 rounded-2xl border border-white/10 max-w-md mx-auto text-left text-xs space-y-2 text-slate-300">
-                    <div className="flex justify-between border-b border-white/10 pb-2 font-bold text-white">
-                      <span>Customer:</span>
-                      <span>{formData.fullName}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-white/10 pb-2">
-                      <span>Email:</span>
-                      <span className="text-emerald-400 font-semibold">{formData.email}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-white/10 pb-2">
-                      <span>Fulfillment:</span>
-                      <span>{formData.deliveryMethod === 'bovec-pickup' ? 'Local Pickup in Bovec' : 'Postal Delivery'}</span>
-                    </div>
-                    <div className="flex justify-between font-extrabold text-sm text-white pt-1">
-                      <span>Grand Total:</span>
-                      <span className="text-emerald-400">€{(totalAmount + (formData.deliveryMethod === 'postal-delivery' ? 3.9 : 0)).toFixed(2)}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-slate-400">
-                    A confirmation email and instructions have been sent to <strong className="text-slate-200">{formData.email}</strong>.
-                  </p>
-
-                  <button
-                    onClick={handleFinish}
-                    className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-8 py-3 rounded-xl text-xs uppercase tracking-widest transition-all shadow-lg"
-                  >
-                    Done
-                  </button>
-
-                </div>
-              )}
-            </div>
-
-            {/* Modal Footer */}
-            {checkoutStep !== 'success' && (
-              <div className="p-6 border-t border-white/10 bg-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-left">
-                  <span className="text-xs text-slate-400 block font-semibold uppercase tracking-wider">Total:</span>
-                  <span className="text-2xl font-black text-emerald-400">€{totalAmount.toFixed(2)}</span>
-                </div>
-
-                <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-                  {checkoutStep === 'form' && (
-                    <button
-                      onClick={() => setCheckoutStep('cart')}
-                      className="px-5 py-3 rounded-xl border border-white/10 text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-white/5"
-                    >
-                      Back to Cart
-                    </button>
-                  )}
-
-                  {checkoutStep === 'cart' && cart.length > 0 && (
-                    <button
-                      onClick={() => setCheckoutStep('form')}
-                      className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-8 py-3.5 rounded-xl text-xs uppercase tracking-widest transition-all shadow-lg flex items-center justify-center gap-2"
-                    >
-                      <span>Proceed to Checkout</span>
-                      <ArrowRight size={16} />
-                    </button>
-                  )}
-
-                  {checkoutStep === 'form' && (
-                    <button
-                      type="submit"
-                      form="order-form"
-                      className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-8 py-3.5 rounded-xl text-xs uppercase tracking-widest transition-all shadow-lg flex items-center justify-center gap-2"
-                    >
-                      <span>Place Order</span>
-                      <Check size={16} />
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
+export const CartModal = () => null;

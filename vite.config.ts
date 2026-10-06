@@ -238,7 +238,15 @@ export default defineConfig(({ mode }) => {
       devSourcemap: false,
     },
     build: {
-      target: 'esnext'
+      target: 'es2022'
+    },
+    esbuild: {
+      target: 'es2022'
+    },
+    optimizeDeps: {
+      esbuildOptions: {
+        target: 'es2022'
+      }
     },
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
