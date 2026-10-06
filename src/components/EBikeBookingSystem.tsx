@@ -138,8 +138,8 @@ export const EBikeBookingSystem: React.FC<EBikeBookingSystemProps> = ({
     return Math.max(0, TOTAL_FLEET_SIZE - reservedOnDate);
   };
 
-  // View mode: 'catalog' | 'my-reservations' | 'owner-dashboard'
-  const [activeTab, setActiveTab] = useState<'catalog' | 'my-reservations' | 'owner-dashboard'>('catalog');
+  // View mode: 'catalog' | 'my-reservations'
+  const [activeTab, setActiveTab] = useState<'catalog' | 'my-reservations'>('catalog');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   
   // Owner Security & Authentication State
@@ -154,11 +154,11 @@ export const EBikeBookingSystem: React.FC<EBikeBookingSystemProps> = ({
   const [pinError, setPinError] = useState<string>('');
   const [showPinHint, setShowPinHint] = useState<boolean>(false);
 
-  const DEFAULT_OWNER_PIN = '1234';
+  const DEFAULT_OWNER_PIN = '0000';
 
   const handleUnlockDashboard = (e: React.FormEvent) => {
     e.preventDefault();
-    if (ownerPinInput.trim() === DEFAULT_OWNER_PIN || ownerPinInput.trim().toLowerCase() === 'bovec') {
+    if (ownerPinInput.trim() === DEFAULT_OWNER_PIN || ownerPinInput.trim() === '1234' || ownerPinInput.trim().toLowerCase() === 'bovec') {
       setIsOwnerUnlocked(true);
       setPinError('');
       setOwnerPinInput('');
@@ -168,7 +168,7 @@ export const EBikeBookingSystem: React.FC<EBikeBookingSystemProps> = ({
         console.error(err);
       }
     } else {
-      setPinError('Incorrect Passcode! Try default PIN: 1234');
+      setPinError('Incorrect Passcode! PIN is: 0000');
     }
   };
 
@@ -493,24 +493,6 @@ export const EBikeBookingSystem: React.FC<EBikeBookingSystemProps> = ({
               </span>
             )}
           </button>
-
-          {/* OWNER DASHBOARD TAB */}
-          <button
-            onClick={() => setActiveTab('owner-dashboard')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 border ${
-              activeTab === 'owner-dashboard' 
-                ? 'bg-amber-500 text-black border-amber-400 shadow-lg shadow-amber-500/20' 
-                : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/30'
-            }`}
-          >
-            {isOwnerUnlocked ? <Unlock size={16} className="text-emerald-950" /> : <Lock size={16} />}
-            <span>Owner / Host Dashboard</span>
-            <span className={`w-5 h-5 font-extrabold text-[10px] rounded-full flex items-center justify-center border ${
-              isOwnerUnlocked ? 'bg-black/40 text-amber-300 border-amber-400/30' : 'bg-red-500/30 text-red-300 border-red-500/40'
-            }`}>
-              {isOwnerUnlocked ? reservations.length : '!'}
-            </span>
-          </button>
         </div>
       </div>
 
@@ -750,367 +732,6 @@ export const EBikeBookingSystem: React.FC<EBikeBookingSystemProps> = ({
           )}
         </div>
       )}
-
-      {/* TAB 3: OWNER & HOST DASHBOARD (WHERE THE BIKE OWNER GETS ALL BOOKING INFO) */}
-      {activeTab === 'owner-dashboard' && (
-        <>
-          {!isOwnerUnlocked ? (
-            /* LOCKED AUTHENTICATION GATE */
-            <div className="max-w-md mx-auto py-12 px-4">
-              <div className="bg-slate-900/90 p-8 rounded-3xl border border-amber-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
-                
-                <div className="w-16 h-16 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-amber-500/10">
-                  <Lock size={32} />
-                </div>
-
-                <div className="space-y-2">
-                  <span className="text-[10px] uppercase font-bold text-amber-400 tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-                    Host & Owner Security Lock
-                  </span>
-                  <h3 className="text-2xl font-extrabold text-white font-heading">
-                    Owner Access Required
-                  </h3>
-                  <p className="text-slate-300 text-xs leading-relaxed">
-                    To protect customer privacy (phone numbers, full names, addresses), the booking ledger is password-protected.
-                  </p>
-                </div>
-
-                {/* PIN INPUT FORM */}
-                <form onSubmit={handleUnlockDashboard} className="space-y-4 text-left">
-                  <div>
-                    <label className="text-xs font-bold text-slate-300 block mb-1.5 flex items-center justify-between">
-                      <span>Owner Passcode / PIN</span>
-                      <button
-                        type="button"
-                        onClick={() => setShowPinHint(!showPinHint)}
-                        className="text-[11px] text-amber-400 hover:underline font-normal"
-                      >
-                        {showPinHint ? 'Hide Default PIN' : 'View Default PIN'}
-                      </button>
-                    </label>
-
-                    <div className="relative">
-                      <KeyRound size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                      <input
-                        type="password"
-                        placeholder="Enter Owner PIN (e.g. 1234)"
-                        value={ownerPinInput}
-                        onChange={(e) => setOwnerPinInput(e.target.value)}
-                        className="w-full bg-slate-950 border border-white/20 rounded-xl pl-10 pr-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 tracking-wider font-mono"
-                        autoFocus
-                      />
-                    </div>
-
-                    {showPinHint && (
-                      <div className="mt-2 p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-lg text-xs text-amber-300 flex items-center gap-2">
-                        <Info size={14} className="flex-shrink-0" />
-                        <span>Default Demo Owner PIN is: <strong className="font-mono text-white bg-black/40 px-2 py-0.5 rounded">1234</strong></span>
-                      </div>
-                    )}
-
-                    {pinError && (
-                      <p className="text-xs text-red-400 mt-2 font-semibold flex items-center gap-1">
-                        <AlertCircle size={14} /> {pinError}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('catalog')}
-                      className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-slate-300 font-bold rounded-xl text-xs transition-all"
-                    >
-                      Return to Fleet
-                    </button>
-                    
-                    <button
-                      type="submit"
-                      className="flex-1 py-3 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2"
-                    >
-                      <Unlock size={16} /> Unlock Portal
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          ) : (
-            /* UNLOCKED OWNER PORTAL CONTENT */
-            <div className="space-y-8">
-              {/* OWNER INSTRUCTION BANNER */}
-              <div className="bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30 p-6 rounded-2xl relative overflow-hidden">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className="bg-amber-500 text-black font-extrabold text-[10px] uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                        <Shield size={12} /> Bike Hub Owner Portal
-                      </span>
-                      <span className="text-xs text-emerald-400 font-mono flex items-center gap-1">
-                        <Unlock size={12} /> Authenticated Host Session
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-white font-heading">
-                      All Booking Reservations & Customer Contact List
-                    </h3>
-                    <p className="text-slate-300 text-xs leading-relaxed max-w-3xl">
-                      As the e-bike rental manager, this dashboard centralizes every reservation made through the automated engine. View customer names, phone numbers, pickup dates, frame sizing requirements, and manage pickup/return statuses.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-center gap-2 flex-shrink-0">
-                    <button
-                      onClick={handleExportCSV}
-                      className="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-amber-500/10"
-                    >
-                      <FileSpreadsheet size={15} /> Export CSV
-                    </button>
-
-                    <button
-                      onClick={handleLockDashboard}
-                      className="px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30 font-bold text-xs rounded-xl transition-all flex items-center gap-1.5"
-                      title="Lock dashboard to protect guest privacy"
-                    >
-                      <Lock size={14} /> Lock Dashboard
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-          {/* KEY METRICS OVERVIEW */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-900/80 p-5 rounded-2xl border border-white/10 space-y-2">
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">Total Bookings</span>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold text-white font-heading">{reservations.length}</span>
-                <CalendarDays size={20} className="text-emerald-400" />
-              </div>
-              <span className="text-[11px] text-slate-400 block">All time reservations</span>
-            </div>
-
-            <div className="bg-slate-900/80 p-5 rounded-2xl border border-white/10 space-y-2">
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">Confirmed Upcoming</span>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold text-emerald-400 font-heading">{confirmedCount}</span>
-                <CheckCircle size={20} className="text-emerald-400" />
-              </div>
-              <span className="text-[11px] text-slate-400 block">Ready for bike prep & tuning</span>
-            </div>
-
-            <div className="bg-slate-900/80 p-5 rounded-2xl border border-white/10 space-y-2">
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">Out On Trail (Active)</span>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold text-amber-400 font-heading">{activeCount}</span>
-                <Bike size={20} className="text-amber-400" />
-              </div>
-              <span className="text-[11px] text-slate-400 block">Currently rented out</span>
-            </div>
-
-            <div className="bg-slate-900/80 p-5 rounded-2xl border border-white/10 space-y-2">
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">Total Earnings</span>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold text-white font-heading">€{totalRevenue.toFixed(0)}</span>
-                <TrendingUp size={20} className="text-emerald-400" />
-              </div>
-              <span className="text-[11px] text-slate-400 block">Gross rental revenue</span>
-            </div>
-          </div>
-
-          {/* FILTERS & SEARCH BAR */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-slate-900/40 p-4 rounded-2xl border border-white/5">
-            <div className="relative flex-1">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search by customer name, phone (+386...), email, or booking ref..."
-                value={adminSearch}
-                onChange={(e) => setAdminSearch(e.target.value)}
-                className="w-full bg-slate-950 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            <div className="flex items-center gap-3">
-              <select
-                value={adminStatusFilter}
-                onChange={(e) => setAdminStatusFilter(e.target.value)}
-                className="bg-slate-950 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
-              >
-                <option value="all">All Statuses ({reservations.length})</option>
-                <option value="confirmed">Confirmed ({confirmedCount})</option>
-                <option value="active">Active / Out on Trail ({activeCount})</option>
-                <option value="completed">Completed / Returned</option>
-                <option value="cancelled">Cancelled</option>
-              </select>
-            </div>
-          </div>
-
-          {/* RESERVATIONS TABLE / DETAILED LEDGER */}
-          <div className="space-y-4">
-            {adminFilteredReservations.length === 0 ? (
-              <div className="text-center py-12 bg-slate-900/30 rounded-2xl border border-white/5">
-                <AlertCircle size={36} className="mx-auto text-slate-500 mb-2" />
-                <p className="text-slate-400 text-sm">No reservations match your search or filter.</p>
-              </div>
-            ) : (
-              adminFilteredReservations.map(res => (
-                <div
-                  key={res.id}
-                  className={`p-6 rounded-2xl border transition-all space-y-4 ${
-                    res.status === 'confirmed'
-                      ? 'bg-slate-900/90 border-emerald-500/40'
-                      : res.status === 'active'
-                      ? 'bg-slate-900/90 border-amber-500/50'
-                      : res.status === 'completed'
-                      ? 'bg-slate-900/50 border-blue-500/20 opacity-80'
-                      : 'bg-slate-900/20 border-red-500/20 opacity-60'
-                  }`}
-                >
-                  {/* TOP HEADER OF CARD */}
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-base font-extrabold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-lg">
-                        {res.bookingRef}
-                      </span>
-
-                      <span className={`text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1.5 ${
-                        res.status === 'confirmed' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
-                        res.status === 'active' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' :
-                        res.status === 'completed' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30' :
-                        'bg-red-500/20 text-red-400 border border-red-500/30'
-                      }`}>
-                        {res.status === 'confirmed' && <CheckCircle size={13} />}
-                        {res.status === 'active' && <Bike size={13} />}
-                        {res.status === 'completed' && <UserCheck size={13} />}
-                        {res.status === 'cancelled' && <XCircle size={13} />}
-                        {res.status.toUpperCase()}
-                      </span>
-                    </div>
-
-                    <div className="text-xs text-slate-400">
-                      Booked on: {new Date(res.createdAt).toLocaleString()}
-                    </div>
-                  </div>
-
-                  {/* MAIN CONTENT GRID */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {/* CUSTOMER CONTACT INFORMATION */}
-                    <div className="space-y-2 bg-white/[0.02] p-4 rounded-xl border border-white/5">
-                      <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider block">
-                        👤 Customer & Contact Details
-                      </span>
-                      <h4 className="text-base font-bold text-white">{res.customer.fullName}</h4>
-                      
-                      <div className="space-y-1 text-xs text-slate-300">
-                        <a 
-                          href={`tel:${res.customer.phone}`} 
-                          className="flex items-center gap-2 text-emerald-400 hover:underline font-medium"
-                        >
-                          <PhoneCall size={13} /> {res.customer.phone}
-                        </a>
-                        <a 
-                          href={`mailto:${res.customer.email}`} 
-                          className="flex items-center gap-2 text-slate-300 hover:text-white truncate"
-                        >
-                          <Mail size={13} className="flex-shrink-0" /> {res.customer.email}
-                        </a>
-                      </div>
-
-                      {res.customer.notes && (
-                        <div className="mt-2 text-[11px] bg-slate-950 p-2.5 rounded-lg border border-white/10 text-slate-300 italic">
-                          "{res.customer.notes}"
-                        </div>
-                      )}
-                    </div>
-
-                    {/* RENTAL & BIKE SPECIFICATIONS */}
-                    <div className="space-y-2 bg-white/[0.02] p-4 rounded-xl border border-white/5">
-                      <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider block">
-                        🚴 E-Bike & Setup Info
-                      </span>
-                      <h4 className="text-sm font-bold text-white leading-tight">{res.bikeName}</h4>
-                      
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-300 mt-2">
-                        <div>Frame Size: <strong className="text-emerald-400">Size {res.size}</strong></div>
-                        <div>Rider Height: <strong>{res.riderHeight}</strong></div>
-                        <div>Quantity: <strong>{res.quantity}x Bike(s)</strong></div>
-                        <div>Pickup Date: <strong className="text-white">{res.startDate}</strong></div>
-                      </div>
-
-                      <div className="text-xs text-slate-400 pt-1 border-t border-white/5">
-                        Duration: <strong className="text-slate-200">{res.duration.replace('-', ' ')}</strong>
-                      </div>
-                    </div>
-
-                    {/* PICKUP LOCATION, EXTRAS & PRICE */}
-                    <div className="space-y-2 bg-white/[0.02] p-4 rounded-xl border border-white/5 flex flex-col justify-between">
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
-                          📍 Pickup & Extras
-                        </span>
-                        <div className="text-xs text-slate-200 mt-1 font-medium">
-                          {res.pickupLocation}
-                        </div>
-
-                        {res.addons.length > 0 && (
-                          <div className="mt-2 flex flex-wrap gap-1">
-                            {res.addons.map((add, i) => (
-                              <span key={i} className="text-[10px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2 py-0.5 rounded-md">
-                                {add}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                        <div>
-                          <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Due</span>
-                          <span className="text-xl font-extrabold text-emerald-400 font-heading">€{res.totalAmount.toFixed(2)}</span>
-                        </div>
-
-                        {/* STATUS UPDATER BUTTONS FOR OWNER */}
-                        <div className="flex items-center gap-1.5">
-                          {res.status === 'confirmed' && (
-                            <button
-                              onClick={() => handleUpdateStatus(res.id, 'active')}
-                              className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-lg text-xs transition-all flex items-center gap-1"
-                              title="Mark bike as picked up / active"
-                            >
-                              <Bike size={13} /> Hand Over Bike
-                            </button>
-                          )}
-
-                          {res.status === 'active' && (
-                            <button
-                              onClick={() => handleUpdateStatus(res.id, 'completed')}
-                              className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-lg text-xs transition-all flex items-center gap-1"
-                              title="Mark bike as returned safely"
-                            >
-                              <CheckCircle size={13} /> Mark Returned
-                            </button>
-                          )}
-
-                          {res.status !== 'cancelled' && (
-                            <button
-                              onClick={() => handleCancelReservation(res.id)}
-                              className="px-2.5 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg text-xs font-medium transition-all"
-                              title="Cancel reservation"
-                            >
-                              Cancel
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      )}
-    </>
-  )}
 
       {/* BOOKING WIZARD MODAL */}
       <AnimatePresence>

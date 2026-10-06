@@ -1,67 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Soca Valley Hub | Apartments near Bovec, Slovenia</title>
+    <title>Soča Valley Boutique Stays | Luxury Alpine Accommodations in Slovenia</title>
     <script>
       window.addEventListener('error', function(e) {
         console.error('Captured Window Error:', e);
-        var errDiv = document.getElementById('global-error-overlay');
-        if (!errDiv) {
-          errDiv = document.createElement('div');
-          errDiv.id = 'global-error-overlay';
-          errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:#0f172a;color:#f87171;padding:24px;z-index:999999;font-family:monospace;overflow:auto;';
-          document.body.appendChild(errDiv);
-        }
-        errDiv.innerHTML = '<h2 style="color:#ef4444;margin-top:0;">Runtime Error:</h2><pre style="background:#1e293b;padding:16px;border-radius:8px;white-space:pre-wrap;color:#f1f5f9;">' + (e.error ? (e.error.stack || e.error.message || e.error) : e.message) + '</pre>';
       });
       window.addEventListener('unhandledrejection', function(e) {
         console.error('Captured Promise Rejection:', e);
-        var errDiv = document.getElementById('global-error-overlay');
-        if (!errDiv) {
-          errDiv = document.createElement('div');
-          errDiv.id = 'global-error-overlay';
-          errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:#0f172a;color:#f87171;padding:24px;z-index:999999;font-family:monospace;overflow:auto;';
-          document.body.appendChild(errDiv);
-        }
-        errDiv.innerHTML = '<h2 style="color:#ef4444;margin-top:0;">Promise Rejection Error:</h2><pre style="background:#1e293b;padding:16px;border-radius:8px;white-space:pre-wrap;color:#f1f5f9;">' + (e.reason ? (e.reason.stack || e.reason.message || e.reason) : e) + '</pre>';
       });
     </script>
     <link rel="canonical" href="https://www.socavalley-stays.com/" />
-    <meta name="description" content="Modern apartments in Soca Valley near Bovec. Book direct stays surrounded by alpine nature and alpine landscapes.">
+    <meta name="description" content="Experience boutique luxury accommodations in the heart of Soča Valley, Slovenia. Pure emerald waters, serene alpine views, and direct stays near Bovec, Kobarid, and Čezsoča.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#15322f">
-    <meta name="application-name" content="Soca Valley Hub">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Soca Valley Hub">
+    <meta name="theme-color" content="#0F5B4E">
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Soca Valley Hub | Apartments near Bovec, Slovenia" />
-    <meta property="og:description" content="Modern apartments in Soca Valley near Bovec. Book direct stays surrounded by alpine nature and alpine landscapes." />
-    <meta property="og:image" content="https://socavalley-stays.com/hero.jpg" />
-    <meta property="og:url" content="https://socavalley-stays.com" />
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://socavalley-stays.com/hero.jpg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Soca Valley Hub",
-      "url": "https://socavalley-stays.com",
-      "logo": "https://socavalley-stays.com/logo.png"
-    }
-    </script>
+    <meta property="og:title" content="Soča Valley Boutique Stays | Slovenia" />
+    <meta property="og:description" content="Boutique luxury accommodations nestled in the Soča Valley. Natural tranquility, emerald river access, and personalized alpine hospitality." />
   </head>
-  <body style="background-color: #061011; color: #f1f5f9; margin: 0; padding: 0;">
-    <div id="root" style="background-color: #061011; min-height: 100vh;"></div>
+  <body class="bg-[#F7F4EE] text-[#1E1E1E] font-sans antialiased selection:bg-[#0F5B4E] selection:text-white">
+    <div id="root" class="min-h-screen bg-[#F7F4EE]"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

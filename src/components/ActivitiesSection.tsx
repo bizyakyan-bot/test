@@ -303,7 +303,7 @@ export const ActivitiesSection: React.FC<ActivitiesSectionProps> = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061011] via-black/20 to-transparent" />
                 <div className="absolute top-3 left-3 bg-emerald-500 text-slate-950 px-3 py-1 rounded-xl text-[10px] font-extrabold uppercase tracking-wider shadow-md flex items-center gap-1">
-                  <Bike size={12} /> BZC In-House Fleet
+                  <Bike size={12} /> In-House Fleet
                 </div>
               </div>
 
@@ -334,7 +334,7 @@ export const ActivitiesSection: React.FC<ActivitiesSectionProps> = () => {
 
             <div className="p-6 pt-0 space-y-3">
               <div className="bg-emerald-500/15 border border-emerald-500/30 p-2.5 rounded-xl text-[11px] text-emerald-300 font-semibold text-center">
-                Official BZC Basecamp Service
+                Official Soca Valley Hub Service
               </div>
 
               <Link

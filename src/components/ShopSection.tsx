@@ -106,31 +106,21 @@ export const ShopSection = ({
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <span className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold tracking-widest text-xs uppercase rounded-full flex items-center gap-1.5">
-                <Tag size={12} /> J.Bizjak Official Store
+                <Tag size={12} /> Soca Valley Hub • Izdelki za goste
               </span>
-              <span className="text-xs text-slate-400 uppercase tracking-widest font-semibold">Soča Valley Gear</span>
+              <span className="text-xs text-slate-400 uppercase tracking-widest font-semibold">Official Merchandise</span>
             </div>
             <h2 className="font-heading text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white">
-              Soca Valley <span className="text-emerald-400 glow-text-emerald">Apparel & Caps</span>
+              Naši <span className="text-emerald-400 glow-text-emerald">Izdelki</span>
             </h2>
             <p className="text-slate-300 max-w-2xl text-base md:text-lg font-light leading-relaxed">
-              Premium t-shirts and caps featuring official J.Bizjak & Soča Valley artwork. Carry memories of alpine peaks and the emerald Soča River with you.
+              Ekskluzivni spominki, oblačila in kape Soca Valley Hub (1st & 2nd Edition), ki jih gosti lahko kupijo neposredno v objektu ali na recepciji.
             </p>
           </div>
 
-          {/* Cart trigger button */}
-          <button
-            onClick={onOpenCart}
-            className="relative self-start md:self-auto flex items-center gap-3 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:text-emerald-200 px-6 py-3.5 rounded-2xl transition-all duration-300 group shadow-lg"
-          >
-            <ShoppingCart size={20} className="group-hover:scale-110 transition-transform" />
-            <span className="font-bold text-sm tracking-wider uppercase">Cart</span>
-            {cartItemsCount > 0 && (
-              <span className="bg-emerald-400 text-slate-950 font-extrabold text-xs px-2.5 py-0.5 rounded-full shadow-md animate-pulse">
-                {cartItemsCount}
-              </span>
-            )}
-          </button>
+          <div className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-300 text-xs font-bold uppercase tracking-wider">
+            <Info size={16} /> Na voljo v objektu
+          </div>
         </ScrollReveal>
 
         {/* Category Filter Tabs */}
@@ -267,14 +257,14 @@ export const ShopSection = ({
                 </div>
               </div>
 
-              {/* Add to Cart Footer Action */}
+              {/* Product Details Action */}
               <div className="p-6 pt-0">
                 <button
-                  onClick={(e) => handleQuickAdd(e, product)}
+                  onClick={() => onOpenProductDetail(product)}
                   className="w-full bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-md"
                 >
-                  <ShoppingCart size={15} className="group-hover/btn:scale-110 transition-transform" />
-                  <span>Add to Cart</span>
+                  <Info size={15} className="group-hover/btn:scale-110 transition-transform" />
+                  <span>Poglej Podrobnosti</span>
                 </button>
               </div>
             </div>
@@ -286,21 +276,18 @@ export const ShopSection = ({
         <div className="glass-panel p-8 rounded-3xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-emerald-950/30 via-slate-900/60 to-teal-950/30">
           <div className="flex items-center gap-5">
             <div className="w-14 h-14 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center justify-center flex-shrink-0">
-              <img src="/IMG_9899.png" alt="J.Bizjak Logo" className="w-8 h-8 object-contain" />
+              <img src="/IMG_9899.png" alt="Soca Valley Hub Logo" className="w-8 h-8 object-contain" />
             </div>
             <div>
-              <h4 className="font-heading text-lg font-bold text-white uppercase">Pickup During Your Stay in Bovec</h4>
+              <h4 className="font-heading text-lg font-bold text-white uppercase">Nakup v objektu ali pri recepciji</h4>
               <p className="text-slate-300 text-sm font-light">
-                Collect your gear directly at the apartment in Bovec or choose postal delivery straight to your doorstep.
+                Izdelki in kape Soca Valley Hub so za goste na voljo neposredno v objektu. Povprašajte pri gostitelju.
               </p>
             </div>
           </div>
-          <button 
-            onClick={onOpenCart}
-            className="whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-widest transition-all shadow-lg hover:scale-105"
-          >
-            View Cart ({cartItemsCount})
-          </button>
+          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+            <Check size={16} /> Na voljo za goste
+          </div>
         </div>
       </div>
     </section>
@@ -497,50 +484,23 @@ export const ProductDetailModal = ({
                 </div>
               </div>
 
-              {/* Quantity and Submit */}
+              {/* Purchase info for guests */}
               <div className="space-y-4 pt-6 border-t border-white/10 mt-6">
-                <div className="flex items-center gap-4">
-                  <span className="text-xs font-bold uppercase text-slate-300">Quantity:</span>
-                  <div className="flex items-center bg-white/5 border border-white/10 rounded-xl overflow-hidden">
-                    <button
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="p-2.5 hover:bg-white/10 text-slate-300 transition-colors"
-                    >
-                      <Minus size={14} />
-                    </button>
-                    <span className="px-4 font-mono font-bold text-sm text-white">{quantity}</span>
-                    <button
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="p-2.5 hover:bg-white/10 text-slate-300 transition-colors"
-                    >
-                      <Plus size={14} />
-                    </button>
+                <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-xs text-emerald-300 flex items-start gap-3">
+                  <Info size={20} className="flex-shrink-0 text-emerald-400 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-bold text-white uppercase tracking-wider">Na voljo neposredno v objektu</p>
+                    <p className="text-slate-300 leading-relaxed font-light">
+                      Ta izdelek lahko kupite ali pomerite neposredno med svojim bivanjem v Soca Valley Hub. Povprašajte pri recepciji ali kontaktirajte gostitelja.
+                    </p>
                   </div>
-                  <span className="text-xs text-slate-400 ml-auto font-semibold">
-                    Subtotal: <strong className="text-white">€{(product.price * quantity).toFixed(2)}</strong>
-                  </span>
                 </div>
 
                 <button
-                  onClick={handleAdd}
-                  disabled={addedSuccess}
-                  className={`w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-xl ${
-                    addedSuccess
-                      ? 'bg-emerald-400 text-slate-950 scale-105'
-                      : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 hover:scale-[1.02]'
-                  }`}
+                  onClick={onClose}
+                  className="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest bg-white/10 hover:bg-white/20 text-white transition-all border border-white/10"
                 >
-                  {addedSuccess ? (
-                    <>
-                      <Check size={18} />
-                      <span>Added to Cart!</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingCart size={18} />
-                      <span>Add to Cart (€{(product.price * quantity).toFixed(2)})</span>
-                    </>
-                  )}
+                  Zapri
                 </button>
               </div>
             </div>

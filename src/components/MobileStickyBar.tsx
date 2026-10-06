@@ -21,16 +21,16 @@ export const MobileStickyBar = ({ onOpenExperienceModal }: { onOpenExperienceMod
           className="flex-1 flex flex-col items-center justify-center py-2 px-2 bg-white/5 border border-white/10 rounded-xl text-slate-200 active:scale-95 transition-all text-center"
         >
           <Bike size={18} className="text-emerald-400" />
-          <span className="text-[10px] font-bold uppercase tracking-wider mt-0.5">Rent Bike</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider mt-0.5">E-Kolesa</span>
         </Link>
 
-        {/* Quick Shop Link */}
+        {/* Quick Products Link */}
         <Link
           to="/shop"
           className="flex-1 flex flex-col items-center justify-center py-2 px-2 bg-white/5 border border-white/10 rounded-xl text-slate-200 active:scale-95 transition-all text-center"
         >
           <ShoppingBag size={18} className="text-emerald-400" />
-          <span className="text-[10px] font-bold uppercase tracking-wider mt-0.5">Shop</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider mt-0.5">Izdelki</span>
         </Link>
 
         {/* Book Experience Modal Button */}

@@ -484,7 +484,7 @@ export const ActivitiesAndGuideSection = () => {
         <div className="space-y-10">
           <div className="border-b border-white/10 pb-4">
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-1">
-              BZC Fleet & Alpine Trails
+              Soca Valley Hub Fleet & Alpine Trails
             </span>
             <h3 className="font-heading text-3xl font-extrabold uppercase tracking-tight text-white flex items-center gap-3">
               <Bike className="text-emerald-400" /> Cycling & Rent a Bike
@@ -505,7 +505,7 @@ export const ActivitiesAndGuideSection = () => {
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider">
                     <Bike size={14} /> In-House Rental Service
                   </div>
-                  <span className="text-xs text-emerald-400 font-bold uppercase tracking-wider">BZC Basecamp</span>
+                  <span className="text-xs text-emerald-400 font-bold uppercase tracking-wider">Soca Valley Hub</span>
                 </div>
 
                 <h4 className="font-heading text-3xl font-extrabold uppercase text-white tracking-tight">
@@ -597,7 +597,7 @@ export const ActivitiesAndGuideSection = () => {
               </div>
 
               <div className="pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-                <span>Free GPS trails available for all BZC bike rental guests.</span>
+                <span>Free GPS trails available for all Soca Valley Hub bike rental guests.</span>
                 <Link 
                   to="/rent-a-bike"
                   className="text-emerald-400 hover:text-emerald-300 font-bold uppercase tracking-wider flex items-center gap-1"

@@ -2,14 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Phone, Mail, Star, ArrowRight, Check, Menu, X, ArrowLeft, ChevronLeft, ChevronRight, Wifi, Coffee, Tv, Wind, Utensils, Bath, ExternalLink, LayoutGrid, List, SlidersHorizontal, Mountain, Waves, Clock, Activity, ShoppingCart, ShoppingBag, Tag, Download } from 'lucide-react';
-import { HashRouter, Routes, Route, Link, useParams, useNavigate, useLocation, useNavigationType } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link, useParams, useNavigate, useLocation, useNavigationType, Navigate } from 'react-router-dom';
 import { apartments, Apartment, hikingActivities, HikingActivity, raftingPartners, RaftingPartner, roadCyclingRoutes, mtbRoutes, CyclingRoute, shopProducts, ShopProduct } from './data';
 import { Bike, Map as MapIcon, Shield, Users, Heart, Zap, Compass, Settings, Calendar, Lock, Unlock, KeyRound } from 'lucide-react';
 import { ThreeCanvas } from './components/ThreeCanvas';
 import { ShopSection, ProductDetailModal, CartModal, CartItem } from './components/ShopSection';
 import { EBikeBookingSystem } from './components/EBikeBookingSystem';
-import { OwnerPortalModal } from './components/OwnerPortalModal';
-import { OwnerPortalPage, OwnerPortalIcon } from './components/OwnerPortalPage';
 import { ExperienceInquiryModal } from './components/ExperienceInquiryModal';
 import { LocalGuideSection } from './components/LocalGuideSection';
 import { ActivitiesSection } from './components/ActivitiesSection';
@@ -39,26 +37,20 @@ const ScrollToTop = () => {
 const Navbar = ({ 
   onOpenAbout,
   cartCount,
-  onOpenCart,
-  isOwnerUnlocked = false,
-  onOpenOwnerPortal
+  onOpenCart
 }: { 
   onOpenAbout: () => void;
   cartCount?: number;
   onOpenCart?: () => void;
-  isOwnerUnlocked?: boolean;
-  onOpenOwnerPortal?: () => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
-  const isShopPage = location.pathname === '/shop';
 
   const navLinks = [
     { name: 'Stay', href: '/#accommodation' },
-    { name: 'Rent a Bike', href: '/rent-a-bike' },
+    { name: 'Najem e-koles', href: '/#najem-ekoles' },
     { name: 'Local Guide', href: '/#local-guide' },
     { name: 'Contact', href: '/#contact' },
-    { name: 'Shop', href: '/shop', isSpecial: true },
+    { name: 'Naši izdelki', href: '/#izdelki', isSpecial: true },
   ];
 
   return (
@@ -71,174 +63,96 @@ const Navbar = ({
         >
           <img 
             src="/IMG_9899.png" 
-            alt="BZC Logo" 
+            alt="Soca Valley Hub Logo" 
             className="h-7 sm:h-8 w-auto object-contain brightness-110" 
             id="header-logo-img"
             referrerPolicy="no-referrer"
           />
-          <span>BZC SOCA VALLEY HUB</span>
+          <span>SOCA VALLEY HUB</span>
         </Link>
-
-        {isShopPage && (
-          <Link
-            to="/"
-            className="hidden sm:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-emerald-400 transition-all bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl border border-white/10 ml-2"
-          >
-            <ArrowLeft size={14} />
-            <span>Main Site</span>
-          </Link>
-        )}
       </div>
 
-      {/* If on Shop Page: show clean shop header with Cart & Owner button */}
-      {isShopPage ? (
-        <div className="flex items-center gap-3">
-          <Link
-            to="/"
-            className="sm:hidden flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-emerald-400 bg-white/5 px-2.5 py-1.5 rounded-xl border border-white/10"
-          >
-            <ArrowLeft size={14} />
-            <span>Home</span>
-          </Link>
+      {/* Main Site Navigation */}
+      <div className="hidden md:flex items-center space-x-3 lg:space-x-6 xl:space-x-8">
+        <div className="flex space-x-3 lg:space-x-6 xl:space-x-8 text-[11px] lg:text-xs font-semibold tracking-wider xl:tracking-widest uppercase items-center whitespace-nowrap">
+          {navLinks.map((link) => (
+            <Link 
+              key={link.name} 
+              to={link.href} 
+              onClick={(e) => {
+                if (link.name === 'About Us') {
+                  e.preventDefault();
+                  onOpenAbout();
+                }
+              }}
+              className={
+                link.isSpecial
+                  ? "flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/20 transition-all font-bold shadow-xs"
+                  : "hover:text-emerald-400 hover:scale-105 transition-all text-white/80 hover:text-white"
+              }
+            >
+              {link.isSpecial && <ShoppingBag size={14} className="text-emerald-400" />}
+              {link.name}
+            </Link>
+          ))}
 
-          <Link
-            to="/owner"
-            className={`p-2.5 rounded-xl border transition-all flex items-center justify-center ${
-              isOwnerUnlocked
-                ? 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-500/40 text-amber-300'
-                : 'bg-white/5 hover:bg-white/10 border-white/15 text-slate-200 hover:text-white'
-            }`}
-            title={isOwnerUnlocked ? 'Host Portal (Unlocked)' : 'Owner Login'}
-          >
-            <OwnerPortalIcon isUnlocked={isOwnerUnlocked} />
-          </Link>
-
-          {onOpenCart && (
+          {onOpenCart && cartCount !== undefined && cartCount > 0 && (
             <button
               onClick={onOpenCart}
-              className="relative px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:text-emerald-300 transition-all flex items-center gap-2.5 group flex-shrink-0"
-              title="Cart"
+              className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-2"
+              title="Košarica"
             >
-              <ShoppingCart size={18} className="group-hover:scale-110 transition-transform" />
-              <span className="text-xs font-bold uppercase tracking-wider">Cart</span>
-              {cartCount !== undefined && cartCount > 0 && (
-                <span className="bg-emerald-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full shadow-md animate-pulse">
-                  {cartCount}
-                </span>
-              )}
+              <ShoppingCart size={15} />
+              <span>Košarica</span>
+              <span className="bg-emerald-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full">
+                {cartCount}
+              </span>
             </button>
           )}
         </div>
-      ) : (
-        /* Main Site Navigation */
-        <>
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-3 lg:space-x-6 xl:space-x-8">
-            <div className="flex space-x-3 lg:space-x-6 xl:space-x-8 text-[11px] lg:text-xs font-semibold tracking-wider xl:tracking-widest uppercase items-center whitespace-nowrap">
-              {navLinks.map((link) => (
-                <Link 
-                  key={link.name} 
-                  to={link.href} 
-                  onClick={(e) => {
-                    if (link.name === 'About Us') {
-                      e.preventDefault();
-                      onOpenAbout();
-                    }
-                  }}
-                  className={
-                    link.isSpecial
-                      ? "flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/20 transition-all font-bold shadow-xs"
-                      : "hover:text-emerald-400 hover:scale-105 transition-all text-white/80 hover:text-white"
+      </div>
+
+      {/* Mobile Menu Toggle */}
+      <div className="flex items-center space-x-3 md:hidden">
+        <button onClick={() => setIsOpen(!isOpen)} className="text-white p-1">
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            key="mobile-menu-dropdown"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-full left-0 w-full bg-[#081315]/95 border-b border-emerald-500/10 p-8 flex flex-col space-y-4 shadow-lg md:hidden backdrop-blur-xl"
+          >
+            {navLinks.map((link) => (
+              <Link 
+                key={link.name} 
+                to={link.href} 
+                onClick={(e) => {
+                  if (link.name === 'About Us') {
+                    e.preventDefault();
+                    onOpenAbout();
                   }
-                >
-                  {link.isSpecial && <ShoppingBag size={14} className="text-emerald-400" />}
-                  {link.name}
-                </Link>
-              ))}
-
-              {/* Top Panel Owner Login / Host Portal Link */}
-              <Link
-                to="/owner"
-                className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
-                  isOwnerUnlocked
-                    ? 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-500/40 text-amber-300 shadow-sm'
-                    : 'bg-white/5 hover:bg-white/10 border-white/15 text-slate-200 hover:text-white'
-                }`}
-                title={isOwnerUnlocked ? 'Host Portal (Unlocked)' : 'Owner Login'}
+                  setIsOpen(false);
+                }} 
+                className={
+                  link.isSpecial
+                    ? "text-sm font-bold tracking-widest uppercase text-emerald-400 flex items-center gap-2 py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30"
+                    : "text-sm font-semibold tracking-widest uppercase text-white/80 hover:text-emerald-400 transition-colors"
+                }
               >
-                <OwnerPortalIcon isUnlocked={isOwnerUnlocked} />
+                {link.isSpecial && <ShoppingBag size={16} className="text-emerald-400" />}
+                {link.name}
               </Link>
-            </div>
-          </div>
-
-          {/* Mobile Menu Toggle & Direct Mobile Owner Login */}
-          <div className="flex items-center space-x-3 md:hidden">
-            <Link
-              to="/owner"
-              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
-                isOwnerUnlocked
-                  ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                  : 'bg-white/5 border-white/15 text-slate-200'
-              }`}
-              title={isOwnerUnlocked ? 'Host Portal (Unlocked)' : 'Owner Login'}
-            >
-              <OwnerPortalIcon isUnlocked={isOwnerUnlocked} />
-            </Link>
-
-            <button onClick={() => setIsOpen(!isOpen)} className="text-white p-1">
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
-          {/* Mobile Menu Dropdown */}
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div 
-                key="mobile-menu-dropdown"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="absolute top-full left-0 w-full bg-[#081315]/95 border-b border-emerald-500/10 p-8 flex flex-col space-y-4 shadow-lg md:hidden backdrop-blur-xl"
-              >
-                {navLinks.map((link) => (
-                  <Link 
-                    key={link.name} 
-                    to={link.href} 
-                    onClick={(e) => {
-                      if (link.name === 'About Us') {
-                        e.preventDefault();
-                        onOpenAbout();
-                      }
-                      setIsOpen(false);
-                    }} 
-                    className={
-                      link.isSpecial
-                        ? "text-sm font-bold tracking-widest uppercase text-emerald-400 flex items-center gap-2 py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30"
-                        : "text-sm font-semibold tracking-widest uppercase text-white/80 hover:text-emerald-400 transition-colors"
-                    }
-                  >
-                    {link.isSpecial && <ShoppingBag size={16} className="text-emerald-400" />}
-                    {link.name}
-                  </Link>
-                ))}
-
-                <Link
-                  to="/owner"
-                  onClick={() => setIsOpen(false)}
-                  className={`text-sm font-bold tracking-widest uppercase flex items-center gap-2 py-2.5 px-3 rounded-xl border mt-2 ${
-                    isOwnerUnlocked
-                      ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                      : 'bg-white/5 border-white/15 text-amber-400'
-                  }`}
-                >
-                  <OwnerPortalIcon isUnlocked={isOwnerUnlocked} />
-                  <span>{isOwnerUnlocked ? 'Host Control Portal (Unlocked)' : 'Owner Login (PIN Protected)'}</span>
-                </Link>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </>
-      )}
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
@@ -294,7 +208,7 @@ const Hero = () => {
           transition={{ duration: 0.6 }}
           className="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tight text-white leading-[1.05]"
         >
-          BZC Soca Valley Hub
+          Soca Valley Hub
         </motion.h1>
 
         <motion.p 
@@ -382,17 +296,17 @@ const Hero = () => {
 
             <div className="pt-6 mt-6 border-t border-white/5">
               <Link 
-                to="/rent-a-bike"
+                to="/#najem-ekoles"
                 className="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]"
               >
-                <span>Reserve a Bike</span>
+                <span>Najem E-Koles</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
           </div>
         </StaggerItem>
 
-        {/* Card 3: SHOP */}
+        {/* Card 3: NAŠI IZDELKI */}
         <StaggerItem>
           <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 hover:border-emerald-500/40 transition-all duration-300 shadow-2xl flex flex-col justify-between group hover:scale-[1.02] h-full">
             <div className="space-y-4">
@@ -400,22 +314,22 @@ const Hero = () => {
                 <ShoppingBag size={28} />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">03. Official Apparel</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">03. Spominki & Oblačila</span>
                 <h3 className="font-heading text-2xl font-bold uppercase tracking-tight text-white mt-1">
-                  SHOP (Merch & Gear)
+                  NAŠI IZDELKI
                 </h3>
               </div>
               <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed">
-                Official J.Bizjak hoodies, cotton t-shirts, outdoor caps, and essential gear. Shop online with direct checkout.
+                Ekskluzivne Soca Valley Hub kape (1st Edition v črni, 2nd Edition v bež barvi), t-shirts in unikatni spominki, ki jih gosti lahko kupijo med svojim bivanjem.
               </p>
             </div>
 
             <div className="pt-6 mt-6 border-t border-white/5">
               <Link 
-                to="/shop"
+                to="/#izdelki"
                 className="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]"
               >
-                <span>Visit Shop</span>
+                <span>Poglej Izdelke</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -1543,8 +1457,8 @@ const Contact = () => {
 const Footer = () => {
   return (
     <footer className="bg-transparent text-slate-400 py-12 px-4 md:px-16 border-t border-white/5 flex flex-col md:flex-row items-center justify-between z-10 relative">
-      <p className="text-sm font-light tracking-wide">&copy; {new Date().getFullYear()} BZC Soca Valley Hub. All rights reserved.</p>
-      <p className="text-xs text-white/45 mt-2 md:mt-0 font-mono">BZC SOCA VALLEY HUB – STAY, RENT & ADVENTURE</p>
+      <p className="text-sm font-light tracking-wide">&copy; {new Date().getFullYear()} Soca Valley Hub. All rights reserved.</p>
+      <p className="text-xs text-white/45 mt-2 md:mt-0 font-mono">SOCA VALLEY HUB – STAY, RENT & ADVENTURE</p>
     </footer>
   );
 }
@@ -3383,7 +3297,7 @@ const ShopPage = ({
             animate={{ opacity: 1, scale: 1 }}
             className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-widest backdrop-blur-md"
           >
-            <Tag size={14} /> Official J.Bizjak Apparel & Caps
+            <Tag size={14} /> Soca Valley Hub • Izdelki za goste
           </motion.div>
 
           <motion.h1 
@@ -3391,7 +3305,7 @@ const ShopPage = ({
             animate={{ opacity: 1, y: 0 }}
             className="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold text-white uppercase tracking-tight"
           >
-            Soca Valley <span className="text-emerald-400 glow-text-emerald">Shop</span>
+            Naši <span className="text-emerald-400 glow-text-emerald">Izdelki</span>
           </motion.h1>
 
           <motion.p 
@@ -3400,7 +3314,7 @@ const ShopPage = ({
             transition={{ delay: 0.15 }}
             className="text-base md:text-xl text-slate-200 font-light max-w-2xl mx-auto leading-relaxed"
           >
-            Official online store featuring unique J.Bizjak t-shirts and caps. Grab authentic apparel for your alpine adventures in the Soča Valley.
+            Ekskluzivna oblačila in kape Soca Valley Hub (1st & 2nd Edition), ki jih gosti lahko kupijo neposredno v objektu ali naročijo med bivanjem.
           </motion.p>
         </div>
       </section>
@@ -3420,10 +3334,18 @@ const ShopPage = ({
 
 const Home = ({ 
   setCurrentSection,
-  onOpenExperienceInquiry
+  onOpenExperienceInquiry,
+  onOpenProductDetail,
+  onAddToCart,
+  totalCartItems,
+  onOpenCart
 }: { 
   setCurrentSection: (sec: string) => void;
   onOpenExperienceInquiry: (activityName?: string) => void;
+  onOpenProductDetail: (product: ShopProduct) => void;
+  onAddToCart: (product: ShopProduct, color: string, size: string, qty: number) => void;
+  totalCartItems: number;
+  onOpenCart: () => void;
 }) => {
   const { hash, state } = useLocation();
   const navigationType = useNavigationType();
@@ -3451,7 +3373,7 @@ const Home = ({
 
   // Section visibility tracking utilizing standard IntersectionObserver
   useEffect(() => {
-    const sections = ['about', 'accommodation', 'activities', 'local-guide', 'location', 'reviews', 'contact'];
+    const sections = ['about', 'accommodation', 'najem-ekoles', 'izdelki', 'local-guide', 'location', 'reviews', 'contact'];
     const observers = sections.map(id => {
       const el = document.getElementById(id);
       if (!el) return null;
@@ -3482,6 +3404,37 @@ const Home = ({
       <ScrollReveal direction="up">
         <Accommodation />
       </ScrollReveal>
+
+      {/* Direct Homepage Section 1: Najem E-Koles */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <section id="najem-ekoles" className="py-20 px-4 md:px-16 max-w-7xl mx-auto scroll-mt-24">
+          <div className="mb-10 text-center space-y-3">
+            <span className="px-3.5 py-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold tracking-widest text-xs uppercase rounded-full inline-flex items-center gap-1.5">
+              <Bike size={14} /> Hišna Flota E-Koles • Soca Valley Hub
+            </span>
+            <h2 className="font-heading text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white">
+              Najem <span className="text-emerald-400 glow-text-emerald">E-Koles</span>
+            </h2>
+            <p className="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg font-light leading-relaxed">
+              Vrhunska Bosch E-kolesa in gorska kolesa z brezplačno dostavo naravnost do vašega apartmaja v Čezsoči ali Bovcu.
+            </p>
+          </div>
+          <EBikeBookingSystem />
+        </section>
+      </ScrollReveal>
+
+      {/* Direct Homepage Section 2: Naši Izdelki za Goste */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <section id="izdelki" className="scroll-mt-24">
+          <ShopSection
+            onOpenProductDetail={onOpenProductDetail}
+            onAddToCart={onAddToCart}
+            cartItemsCount={totalCartItems}
+            onOpenCart={onOpenCart}
+          />
+        </section>
+      </ScrollReveal>
+
       <ScrollReveal direction="up" delay={0.05}>
         <LocalGuideSection />
       </ScrollReveal>
@@ -3580,39 +3533,6 @@ const AboutModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 
 const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
   const [currentSection, setCurrentSection] = useState('about');
-  
-  // Owner Authentication & Portal State
-  const [isOwnerUnlocked, setIsOwnerUnlocked] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem('ebike_owner_unlocked') === 'true';
-    } catch {
-      return false;
-    }
-  });
-  const [isOwnerModalOpen, setIsOwnerModalOpen] = useState(false);
-
-  const handleUnlockOwner = (pin: string) => {
-    const cleanPin = pin.trim().toLowerCase();
-    if (cleanPin === '1234' || cleanPin === 'bovec') {
-      setIsOwnerUnlocked(true);
-      try {
-        sessionStorage.setItem('ebike_owner_unlocked', 'true');
-      } catch (err) {
-        console.error(err);
-      }
-      return true;
-    }
-    return false;
-  };
-
-  const handleLockOwner = () => {
-    setIsOwnerUnlocked(false);
-    try {
-      sessionStorage.removeItem('ebike_owner_unlocked');
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const [isExperienceModalOpen, setIsExperienceModalOpen] = useState(false);
   const [selectedExperienceActivity, setSelectedExperienceActivity] = useState<string>('');
@@ -3715,8 +3635,6 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
         onOpenAbout={onOpenAbout} 
         cartCount={totalCartItems}
         onOpenCart={() => setIsCartOpen(true)}
-        isOwnerUnlocked={isOwnerUnlocked}
-        onOpenOwnerPortal={() => setIsOwnerModalOpen(true)}
       />
 
       <main className="relative z-10">
@@ -3727,6 +3645,10 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
               <Home 
                 setCurrentSection={setCurrentSection}
                 onOpenExperienceInquiry={handleOpenExperienceModal}
+                onOpenProductDetail={handleOpenProductDetail}
+                onAddToCart={handleAddToCart}
+                totalCartItems={totalCartItems}
+                onOpenCart={() => setIsCartOpen(true)}
               />
             } 
           />
@@ -3743,24 +3665,18 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
           <Route path="/local-shops" element={<RestaurantsAndShopsPage />} />
           <Route path="/skydiving" element={<SkydivingPage />} />
           <Route path="/soca-river" element={<SocaRiverPage />} />
-          <Route path="/owner" element={<OwnerPortalPage />} />
-          <Route 
-            path="/shop" 
-            element={
-              <ShopPage 
-                onOpenProductDetail={handleOpenProductDetail}
-                onAddToCart={handleAddToCart}
-                cartItemsCount={totalCartItems}
-                onOpenCart={() => setIsCartOpen(true)}
-              />
-            } 
-          />
+          <Route path="/owner" element={<Navigate to="/" replace />} />
+          <Route path="/shop" element={<Navigate to="/#izdelki" replace />} />
           <Route 
             path="*" 
             element={
               <Home 
                 setCurrentSection={setCurrentSection}
                 onOpenExperienceInquiry={handleOpenExperienceModal}
+                onOpenProductDetail={handleOpenProductDetail}
+                onAddToCart={handleAddToCart}
+                totalCartItems={totalCartItems}
+                onOpenCart={() => setIsCartOpen(true)}
               />
             } 
           />
@@ -3781,14 +3697,6 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
-      />
-
-      <OwnerPortalModal
-        isOpen={isOwnerModalOpen}
-        onClose={() => setIsOwnerModalOpen(false)}
-        isUnlocked={isOwnerUnlocked}
-        onUnlock={handleUnlockOwner}
-        onLock={handleLockOwner}
       />
 
       <ExperienceInquiryModal
