@@ -177,13 +177,13 @@ const StickyBackButton = ({ to, onClick }: { to?: string, onClick?: () => void }
 
 const Hero = () => {
   return (
-    <section id="about" className="px-4 md:px-16 pt-24 md:pt-28 pb-16 relative text-white">
+    <section id="about" className="px-4 md:px-16 pt-24 md:pt-28 pb-16 relative text-white bg-[#061011]">
       {/* Hero Badge & Main Title */}
       <div className="max-w-5xl mx-auto text-center mb-12 space-y-4">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs uppercase tracking-widest"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs uppercase tracking-widest shadow-md"
         >
           <Compass size={14} /> Basecamp in Bovec & Čezsoča, Slovenia
         </motion.div>
@@ -192,7 +192,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tight text-white leading-[1.05]"
+          className="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] leading-[1.05]"
         >
           Soca Valley Hub
         </motion.h1>
