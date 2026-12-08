@@ -1,4 +1,3 @@
-import { ShopOrder } from './types';
 
 export interface Apartment {
   id: string;
@@ -105,7 +104,6 @@ To help us prepare for our next guests, please follow these simple steps before 
     amenities: ["Kitchenette", "Free WiFi", "Garden Access", "Mountain View", "TV", "Kettle", "Shower"],
     price: "€130 - €175 / night",
     images: [
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1700063330069407698/original/6329e2c1-7096-495b-961c-c223020b9fb3.jpeg?im_w=1200",
       "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_387shkKkmXDrcfmHjvQKC7VHsui%2Fhf_20260601_164320_55f6c8e1-6470-44ba-ab44-564103d5c716.png&w=1280&q=85",
       "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_387shkKkmXDrcfmHjvQKC7VHsui%2Fhf_20260601_164253_a6f851fc-8d5a-4d4a-ba18-dffedf0cab8b.png&w=1280&q=85",
       "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_387shkKkmXDrcfmHjvQKC7VHsui%2Fhf_20260601_164754_697a1c3a-d00f-4787-836d-b38e3cf039da.png&w=1280&q=85",
@@ -393,8 +391,8 @@ export const shopProducts: ShopProduct[] = [
     price: 25.00,
     description: "Premium organic cotton t-shirt featuring the iconic slogan 'Dreams Arrive, Adventures Begin!' with the signature J.Bizjak mountain & river emblem. Soft, breathable, and crafted for mountain adventures or casual valley relaxation.",
     images: [
-      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80",
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&q=80"
+      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&q=80",
+      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80"
     ],
     colors: [
       { name: "Alpine Black", hex: "#121212" },
@@ -484,63 +482,5 @@ export const ebikeModels = [
   }
 ];
 
-export const SAMPLE_INITIAL_SHOP_ORDERS: ShopOrder[] = [
-  {
-    id: 'shop-order-1',
-    orderRef: 'SO-9182',
-    customerName: 'Elena Rossi',
-    customerEmail: 'elena.rossi@gmail.com',
-    customerPhone: '+39 347 1234567',
-    deliveryMethod: 'postal-delivery',
-    shippingAddress: 'Via Dante 14, 20121 Milano, Italy',
-    notes: 'Please wrap carefully as a gift.',
-    items: [
-      {
-        productId: 'tshirt-soca-legend',
-        productName: 'J.Bizjak Soča Valley Legend T-Shirt',
-        selectedColor: 'Emerald Green',
-        selectedSize: 'M',
-        quantity: 1,
-        unitPrice: 29.00,
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80'
-      },
-      {
-        productId: 'cap-bovec-peaks',
-        productName: 'Bovec Peaks Curved Snapback Cap',
-        selectedColor: 'Alpine Olive',
-        selectedSize: 'One Size',
-        quantity: 1,
-        unitPrice: 26.00,
-        image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80'
-      }
-    ],
-    totalAmount: 58.90,
-    status: 'pending',
-    createdAt: new Date(Date.now() - 3600000 * 5).toISOString()
-  },
-  {
-    id: 'shop-order-2',
-    orderRef: 'SO-4019',
-    customerName: 'Jan Novak',
-    customerEmail: 'jan.novak@triera.si',
-    customerPhone: '+386 40 555 987',
-    deliveryMethod: 'bovec-pickup',
-    notes: 'Will pick up at Apartma Pr Fejtne hub tomorrow morning.',
-    items: [
-      {
-        productId: 'tshirt-emerald-river',
-        productName: 'Soča Emerald River Classic Tee',
-        selectedColor: 'Charcoal Gray',
-        selectedSize: 'L',
-        quantity: 1,
-        unitPrice: 29.00,
-        image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&q=80'
-      }
-    ],
-    totalAmount: 29.00,
-    status: 'completed',
-    createdAt: new Date(Date.now() - 3600000 * 36).toISOString()
-  }
-];
 
 

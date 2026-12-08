@@ -1,0 +1,154 @@
+import { useEffect, useLayoutEffect, type RefObject } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+export { gsap, ScrollTrigger, SplitText };
+
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+let lenisInstance: Lenis | null = null;
+export const getLenis = () => lenisInstance;
+
+/** Lenis smooth scroll driven by the GSAP ticker (same setup as the other BZC sites). */
+export function useSmoothScroll() {
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+    lenisInstance = lenis;
+    if (import.meta.env.DEV) (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    // Images and widgets load late and change the page height; keep trigger positions in sync.
+    let t = 0;
+    const refresh = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    };
+    const ro = new ResizeObserver(refresh);
+    ro.observe(document.body);
+    window.addEventListener('load', refresh);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('load', refresh);
+      window.clearTimeout(t);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisInstance = null;
+    };
+  }, []);
+}
+
+/** Smoothly scroll to an element id, accounting for the fixed header. */
+export function scrollToId(id: string, immediate = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(el, { offset: -80, immediate });
+  } else {
+    const y = el.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
+  }
+}
+
+/**
+ * Scoped reveal animations for a section.
+ *  [data-reveal]        fade + rise
+ *  [data-reveal="clip"] image clip-path reveal
+ *  [data-split]         headline split into lines that slide up
+ *  [data-parallax="n"]  scrubbed vertical parallax (n = yPercent)
+ *  [data-stagger]       children rise in sequence
+ */
+export function useReveal(scope: RefObject<HTMLElement | null>, deps: unknown[] = []) {
+  useIsoLayoutEffect(() => {
+    const root = scope.current;
+    if (!root) return;
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+        const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line-inner' });
+        gsap.from(split.lines, {
+          yPercent: 110,
+          duration: 1.2,
+          ease: 'expo.out',
+          stagger: 0.08,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        });
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        const kind = el.dataset.reveal;
+        if (kind === 'clip') {
+          gsap.fromTo(
+            el,
+            { clipPath: 'inset(12% 8% 12% 8% round 24px)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 24px)',
+              duration: 1.6,
+              ease: 'expo.out',
+              scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+            },
+          );
+          const img = el.querySelector('img');
+          if (img) {
+            gsap.fromTo(img, { scale: 1.25 }, {
+              scale: 1, duration: 1.8, ease: 'expo.out',
+              scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+            });
+          }
+        } else {
+          gsap.from(el, {
+            y: 40,
+            opacity: 0,
+            duration: 1.1,
+            ease: 'expo.out',
+            delay: Number(el.dataset.delay || 0),
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          });
+        }
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-stagger]').forEach((el) => {
+        gsap.from(el.children, {
+          y: 50,
+          opacity: 0,
+          duration: 1.1,
+          ease: 'expo.out',
+          stagger: 0.1,
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        });
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+        const amount = Number(el.dataset.parallax || 12);
+        gsap.fromTo(
+          el,
+          { yPercent: -amount },
+          {
+            yPercent: amount,
+            ease: 'none',
+            scrollTrigger: { trigger: el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: true },
+          },
+        );
+      });
+    }, root);
+
+    return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
