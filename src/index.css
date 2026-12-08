@@ -183,6 +183,7 @@ html.lenis, html.lenis body { height: auto; }
 
   .field {
     width: 100%;
+    min-width: 0;
     background: transparent;
     border: 0;
     border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 25%, transparent);

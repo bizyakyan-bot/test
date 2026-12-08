@@ -46,9 +46,9 @@ export function ValleySection() {
     const st = ScrollTrigger.create({
       trigger: el,
       start: 'top top',
-      end: () => `+=${window.innerHeight * 1.6}`,
+      end: () => `+=${window.innerHeight * 2.6}`,
       pin: true,
-      scrub: true,
+      scrub: 1,
       anticipatePin: 1,
       onUpdate: (self) => {
         progress.current = self.progress;

@@ -36,8 +36,8 @@ export function ContactSection() {
 
   return (
     <section ref={root} id="contact" className="relative bg-pine text-paper py-[clamp(56px,7vw,104px)] scroll-mt-20 overflow-hidden">
-      <div className="container-x grid gap-10 lg:gap-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="container-x grid grid-cols-1 gap-10 lg:gap-16 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-5">
           <p data-reveal className="eyebrow !text-glacier mb-6">Contact</p>
           <h2 data-split className="display-lg">
             Plan your stay <em className="italic text-larch-soft">with us</em>
@@ -52,23 +52,23 @@ export function ContactSection() {
                 <a
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-5 py-6 border-b border-paper/15"
+                  className="group flex items-center gap-4 sm:gap-5 py-5 sm:py-6 border-b border-paper/15"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-paper/20 text-glacier transition-colors duration-500 group-hover:bg-paper group-hover:text-ink">
+                  <span className="grid h-11 w-11 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full border border-paper/20 text-glacier transition-colors duration-500 group-hover:bg-paper group-hover:text-ink">
                     <Icon size={18} />
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper/50">{label}</span>
-                    <span className="block font-display text-xl md:text-2xl mt-1 truncate">{value}</span>
+                    <span className="block font-display text-lg sm:text-xl md:text-2xl mt-1 break-words leading-snug">{value}</span>
                   </span>
-                  <ArrowUpRight size={20} className="text-paper/40 transition-all duration-500 group-hover:text-paper group-hover:rotate-45" />
+                  <ArrowUpRight size={20} className="shrink-0 text-paper/40 transition-all duration-500 group-hover:text-paper group-hover:rotate-45" />
                 </a>
               </li>
             ))}
           </ul>
         </div>
 
-        <div data-reveal className="lg:col-span-6 lg:col-start-7 rounded-[28px] bg-pine-2 p-7 md:p-12 border border-paper/10">
+        <div data-reveal className="min-w-0 lg:col-span-6 lg:col-start-7 rounded-[24px] bg-pine-2 p-5 sm:p-7 md:p-12 border border-paper/10">
           {status === 'success' ? (
             <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-river text-paper"><Check size={28} /></span>
@@ -79,36 +79,36 @@ export function ContactSection() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-7">
+            <form onSubmit={handleSubmit} className="grid min-w-0 grid-cols-1 gap-6">
               <input type="hidden" name="_subject" value="New booking request – Soca Valley Hub" />
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
               <p className="font-display text-2xl md:text-3xl tracking-tight">Send a request</p>
 
-              <div className="grid gap-7 sm:grid-cols-2">
-                <label className="grid gap-1">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <label className="grid min-w-0 gap-1">
                   <span className="field-label">First name</span>
                   <input name="firstName" required autoComplete="given-name" className="field" />
                 </label>
-                <label className="grid gap-1">
+                <label className="grid min-w-0 gap-1">
                   <span className="field-label">Last name</span>
                   <input name="lastName" required autoComplete="family-name" className="field" />
                 </label>
               </div>
-              <label className="grid gap-1">
+              <label className="grid min-w-0 gap-1">
                 <span className="field-label">Email</span>
                 <input type="email" name="email" required autoComplete="email" className="field" />
               </label>
-              <div className="grid gap-7 sm:grid-cols-2">
-                <label className="grid gap-1">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <label className="grid min-w-0 gap-1">
                   <span className="field-label">Check-in</span>
                   <input type="date" name="checkin" required className="field [color-scheme:dark]" />
                 </label>
-                <label className="grid gap-1">
+                <label className="grid min-w-0 gap-1">
                   <span className="field-label">Check-out</span>
                   <input type="date" name="checkout" required className="field [color-scheme:dark]" />
                 </label>
               </div>
-              <label className="grid gap-1">
+              <label className="grid min-w-0 gap-1">
                 <span className="field-label">Message</span>
                 <textarea name="message" rows={3} required placeholder="Which apartment, how many guests, anything we should know" className="field resize-none" />
               </label>
