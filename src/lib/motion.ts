@@ -88,6 +88,8 @@ export function useReveal(scope: RefObject<HTMLElement | null>, deps: unknown[] 
     if (!root) return;
     if (prefersReducedMotion()) return;
 
+    // Phones: skip clip-path + image scale reveals (expensive repaints that stutter on iOS).
+    const isPhone = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
     const ctx = gsap.context(() => {
       root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
         const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line-inner' });
@@ -102,7 +104,7 @@ export function useReveal(scope: RefObject<HTMLElement | null>, deps: unknown[] 
 
       root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
         const kind = el.dataset.reveal;
-        if (kind === 'clip') {
+        if (kind === 'clip' && !isPhone) {
           gsap.fromTo(
             el,
             { clipPath: 'inset(12% 8% 12% 8% round 24px)' },

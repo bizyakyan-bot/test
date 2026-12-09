@@ -240,7 +240,7 @@ export function buildValley(isMobile: boolean): Valley {
 
   /* terrain grid */
   const W = 300, D = 230, CX = 8, CZ = 14;
-  const nx = isMobile ? 180 : 360;
+  const nx = isMobile ? 150 : 360;
   const nz = Math.round((nx * D) / W);
   const x0 = CX - W / 2, z0 = CZ - D / 2, dx = W / nx, dz = D / nz;
   const geo = new THREE.PlaneGeometry(W, D, nx, nz);
@@ -376,7 +376,7 @@ export function buildValley(isMobile: boolean): Valley {
   const treeGeo = new THREE.ConeGeometry(0.13, 0.5, 5);
   treeGeo.translate(0, 0.24, 0);
   shadeGeometry(treeGeo, 0.5, 1.15);
-  const maxTrees = isMobile ? 9000 : 24000;
+  const maxTrees = isMobile ? 6000 : 24000;
   const trees = new THREE.InstancedMesh(treeGeo, new THREE.MeshBasicMaterial({ vertexColors: true }), maxTrees);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -448,7 +448,7 @@ export function buildValley(isMobile: boolean): Valley {
   /* clouds caught on the peaks */
   const cloudTex = makeCloudTexture();
   const clouds: THREE.Sprite[] = [];
-  const cloudN = isMobile ? 10 : 18;
+  const cloudN = isMobile ? 7 : 18;
   for (let k = 0, g = 0; k < cloudN && g < 400; g++) {
     const x = x0 + 20 + Math.random() * (W - 40);
     const z = z0 + 10 + Math.random() * (D - 60);

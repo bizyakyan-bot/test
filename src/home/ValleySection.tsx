@@ -146,8 +146,9 @@ export function ValleySection() {
               <article
                 key={stop.id}
                 aria-hidden={active !== i}
-                className={`absolute inset-x-0 bottom-0 rounded-[20px] bg-paper/85 backdrop-blur-md p-6 md:p-7 shadow-[0_20px_50px_-24px_rgba(28,36,32,.35)] transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${
-                  active === i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                className={`absolute inset-x-0 bottom-0 rounded-[20px] bg-paper/95 md:bg-paper/85 md:backdrop-blur-md p-6 md:p-7 shadow-[0_20px_50px_-24px_rgba(28,36,32,.35)] transition-[opacity,transform] ease-[cubic-bezier(.16,1,.3,1)] ${
+                  // outgoing card leaves quickly, the next one arrives after it: never two at once
+                  active === i ? 'opacity-100 translate-y-0 duration-500 delay-200' : 'opacity-0 translate-y-4 duration-200 delay-0 pointer-events-none'
                 }`}
               >
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-larch">{stop.place}</p>
@@ -179,12 +180,13 @@ function initScene(
 ) {
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    // Phones: no MSAA and a lower pixel ratio keep GPU memory well inside iOS Safari's tab budget.
+    renderer = new THREE.WebGLRenderer({ antialias: window.innerWidth >= 768, alpha: false, powerPreference: 'high-performance' });
   } catch {
     return () => {}; // no WebGL: the backdrop colour + cards still tell the story
   }
   const isMobile = window.innerWidth < 768;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75));
   renderer.setSize(wrap.clientWidth, wrap.clientHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   wrap.appendChild(renderer.domElement);
