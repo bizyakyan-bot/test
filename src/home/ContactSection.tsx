@@ -1,3 +1,4 @@
+import { FormConsent } from '../components/FormConsent';
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Mail, MapPin, Phone } from 'lucide-react';
 import { useReveal } from '../lib/motion';
@@ -112,6 +113,8 @@ export function ContactSection() {
                 <span className="field-label">Message</span>
                 <textarea name="message" rows={3} required placeholder="Which apartment, how many guests, anything we should know" className="field resize-none" />
               </label>
+
+              <FormConsent id="consent-contact" tone="dark" />
 
               {status === 'error' && <p className="text-sm text-[#f3a58a]">Something went wrong. Please try again or call us.</p>}
 

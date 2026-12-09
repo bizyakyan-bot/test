@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { apartments } from '../data';
+import { LEGAL_LINKS } from '../data/legal';
+import { openCookieSettings } from '../lib/consent';
 
 const COLS = [
   {
@@ -53,6 +55,12 @@ export function SiteFooter() {
 
         <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-t border-paper/10 pt-6 text-xs text-paper/45">
           <p>© {new Date().getFullYear()} Soca Valley Hub · Brdo 24, 5230 Bovec, Slovenia</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL_LINKS.map((l) => (
+              <Link key={l.id} to={`/${l.id}`} className="hover:text-paper transition-colors">{l.label}</Link>
+            ))}
+            <button type="button" onClick={openCookieSettings} className="hover:text-paper transition-colors">Cookie settings</button>
+          </nav>
           <p>
             Design &amp; development{' '}
             <a href="https://bzcstudio.com" target="_blank" rel="noopener noreferrer" className="text-paper/70 hover:text-paper">BZC Studio</a>

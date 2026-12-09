@@ -9,23 +9,12 @@ import {
   Check, 
   ExternalLink, 
   Star, 
-  ArrowLeft,
   Compass,
   Heart
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHero } from '../home/PageHero';
 
-export const StickyBackButton = ({ to = '/' }: { to?: string }) => (
-  <div className="fixed top-24 left-4 md:left-8 z-40">
-    <Link
-      to={to}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-paper text-ink font-semibold text-xs uppercase tracking-[0.12em] border border-ink/15 hover:border-river hover:text-river transition-all backdrop-blur-md"
-    >
-      <ArrowLeft size={16} /> Back to Guide
-    </Link>
-  </div>
-);
 
 export const RestaurantsAndShopsPage = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'coffee' | 'dining' | 'shops'>('all');
@@ -168,7 +157,6 @@ export const RestaurantsAndShopsPage = () => {
 
   return (
     <div className="bg-transparent min-h-screen text-ink">
-      <StickyBackButton to="/#local-guide" />
 
       {/* Hero Header */}
       <PageHero

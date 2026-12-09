@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { FormConsent } from './FormConsent';
 import { X, Calendar, Users, Phone, Mail, User, Check, Sparkles, Compass, AlertCircle } from 'lucide-react';
 
 export interface ExperienceInquiryModalProps {
@@ -34,6 +35,7 @@ export const ExperienceInquiryModal = ({
   const [specialRequests, setSpecialRequests] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (initialActivity) {
@@ -55,13 +57,36 @@ export const ExperienceInquiryModal = ({
     };
   }, [isOpen, onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    if (form.get('_gotcha')) return; // honeypot: bots fill hidden fields
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setFailed(false);
+    try {
+      const res = await fetch('https://formspree.io/f/xnjblayq', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Activity request: ${activity}`,
+          activity,
+          name: fullName,
+          email,
+          phone,
+          whatsapp: isWhatsapp ? 'yes' : 'no',
+          date,
+          guests,
+          message: specialRequests,
+          privacy_consent: form.get('privacy_consent') ? 'yes' : 'no',
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
       setSubmitted(true);
-    }, 600);
+    } catch {
+      setFailed(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -141,6 +166,7 @@ export const ExperienceInquiryModal = ({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   {/* Select Activity */}
                   <div>
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-soft mb-1.5">
@@ -270,6 +296,11 @@ export const ExperienceInquiryModal = ({
                       <strong className="text-ink">Trusted Partnerships:</strong> Guided by our trusted local partners (<em className="text-river">Aqua Tours, Soča Adventure, Everything Bovec</em>). We handle your reservation directly!
                     </span>
                   </div>
+
+                  <FormConsent id="consent-activity" />
+                  {failed && (
+                    <p className="text-sm text-[#b4492f]">Sending failed. Please try again, or call or WhatsApp us on +386 70 316 806.</p>
+                  )}
 
                   {/* Submit button */}
                   <button

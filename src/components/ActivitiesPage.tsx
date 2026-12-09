@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { ActivitiesSection } from './ActivitiesSection';
 import { PageHero } from '../home/PageHero';
 import { raftingPartners } from '../data';
@@ -10,21 +9,10 @@ interface ActivitiesPageProps {
   onOpenInquiry?: (activityName?: string) => void;
 }
 
-export const StickyBackButton = ({ to = '/' }: { to?: string }) => (
-  <div className="fixed top-24 left-4 md:left-8 z-40">
-    <Link
-      to={to}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-paper text-ink font-semibold text-xs uppercase tracking-[0.12em] border border-ink/15 hover:border-river hover:text-river transition-all backdrop-blur-md"
-    >
-      <ArrowLeft size={16} /> Back to Guide
-    </Link>
-  </div>
-);
 
 export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({ onOpenInquiry }) => {
   return (
     <div className="bg-transparent min-h-screen text-ink">
-      <StickyBackButton to="/#local-guide" />
 
       {/* Hero Banner Header */}
       <PageHero

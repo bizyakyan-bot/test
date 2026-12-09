@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, ArrowRight, Check, X, ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, List } from 'lucide-react';
+import { MapPin, ArrowRight, Check, X, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, List } from 'lucide-react';
 import { HashRouter, Routes, Route, Link, useParams, useNavigate, useLocation, useNavigationType, Navigate } from 'react-router-dom';
 import { apartments, Apartment, ShopProduct } from './data';
 import { ProductDetailModal, CartItem } from './components/ShopSection';
@@ -12,7 +12,9 @@ import { HikeAndCyclePage } from './components/HikeAndCyclePage';
 import { RestaurantsAndShopsPage } from './components/RestaurantsAndShopsPage';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { CookieBanner } from './components/CookieBanner';
-import { scrollToId, useSmoothScroll } from './lib/motion';
+import { LegalPage } from './components/LegalPage';
+import { LEGAL_LINKS } from './data/legal';
+import { getLenis, scrollToId, settleToId, useSmoothScroll } from './lib/motion';
 import { SiteHeader } from './home/SiteHeader';
 import { HeroSection } from './home/HeroSection';
 import { IntroSection } from './home/IntroSection';
@@ -32,43 +34,13 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     if (navigationType !== 'POP') {
+      // Lenis keeps its own scroll target, so reset it too, or it glides back to the old position.
+      getLenis()?.scrollTo(0, { immediate: true, force: true });
       window.scrollTo(0, 0);
     }
   }, [pathname, navigationType]);
 
   return null;
-};
-
-const StickyBackButton = ({ to, onClick }: { to?: string, onClick?: () => void }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  
-  const handleBack = () => {
-    if (onClick) {
-      onClick();
-    } else if (location.state?.from) {
-      // We have a known return path within the app. 
-      // navigate(-1) is preferred to restore the exact scroll position.
-      navigate(-1);
-    } else if (to) {
-      // Fallback for direct links or when state is lost
-      navigate(to);
-    } else if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate('/');
-    }
-  };
-
-  return (
-      <button 
-        onClick={handleBack}
-        className="fixed top-28 left-4 md:left-16 z-[45] flex items-center bg-paper/90 backdrop-blur-md text-river px-5 py-2.5 rounded-full border border-river/25 hover:bg-river-deep hover:text-paper hover:border-river transition-all font-semibold tracking-[0.12em] uppercase text-[10px] group"
-      >
-        <ArrowLeft size={18} className="mr-2 group-hover:-translate-x-1 transition-transform" />
-        Back
-      </button>
-  );
 };
 
 interface AccommodationCardProps {
@@ -192,7 +164,6 @@ const AccommodationsAllPage = () => {
 
   return (
     <div className="bg-transparent min-h-screen w-full overflow-x-hidden text-ink">
-      <StickyBackButton to="/#accommodation" />
 
       {/* 1. HERO SECTION */}
       <PageHero
@@ -533,7 +504,7 @@ const ApartmentDetail = () => {
       <div className="min-h-screen flex items-center justify-center bg-transparent text-ink">
         <div className="text-center bg-paper p-12 rounded-3xl border border-ink/10 shadow-2xl">
           <h2 className="text-4xl mb-4 font-display text-ink tracking-tight">Apartment not found</h2>
-          <StickyBackButton to="/accommodations/all" />
+          <Link to="/accommodations/all" className="btn btn-dark mt-4">All apartments</Link>
         </div>
       </div>
     );
@@ -541,7 +512,6 @@ const ApartmentDetail = () => {
 
   return (
     <div className="bg-transparent min-h-screen pb-20 text-ink">
-      <StickyBackButton to="/accommodations/all" />
       
       <div className="max-w-7xl mx-auto px-4 md:px-16 pt-28 md:pt-32">
         <Slideshow images={apartment.images} />
@@ -646,7 +616,7 @@ const BookingPage = () => {
       <div className="min-h-screen flex items-center justify-center bg-transparent">
         <div className="text-center">
           <h2 className="text-4xl font-bold mb-4 text-ink">Apartment not found</h2>
-          <StickyBackButton to="/accommodations/all" />
+          <Link to="/accommodations/all" className="btn btn-dark mt-4">All apartments</Link>
         </div>
       </div>
     );
@@ -654,7 +624,6 @@ const BookingPage = () => {
 
   return (
     <div className="bg-transparent min-h-screen pb-20 text-ink">
-      <StickyBackButton to={`/apartment/${id}`} />
       
       <div className="max-w-7xl mx-auto px-4 md:px-16 pt-32">
         <div className="mb-12 text-center">
@@ -721,6 +690,7 @@ const Home = ({
   const navigationType = useNavigationType();
   const navigate = useNavigate();
 
+  const justMounted = useRef(true);
   useEffect(() => {
     // If it's a back/forward navigation, let the browser handle scroll restoration
     if (navigationType === 'POP') return;
@@ -732,8 +702,11 @@ const Home = ({
       navigate('/shop', { replace: true });
     } else if (hash) {
       const id = hash.replace('#', '');
-      setTimeout(() => scrollToId(id), 100);
+      // Arriving from another page: jump and hold while the page builds. Already here: glide.
+      if (justMounted.current) setTimeout(() => settleToId(id), 50);
+      else scrollToId(id);
     }
+    justMounted.current = false;
   }, [hash, state, navigationType, navigate]);
 
   // Section visibility tracking utilizing standard IntersectionObserver
@@ -989,6 +962,11 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
           <Route path="/skydiving" element={<Navigate to="/activities" replace />} />
           <Route path="/soca-river" element={<Navigate to="/activities" replace />} />
           <Route path="/owner" element={<Navigate to="/" replace />} />
+          {LEGAL_LINKS.map((l) => (
+            <Route key={l.id} path={`/${l.id}`} element={<LegalPage id={l.id} />} />
+          ))}
+          <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+          <Route path="/imprint" element={<Navigate to="/legal-notice" replace />} />
           <Route path="/shop" element={<ShopPage onOpenProductDetail={handleOpenProductDetail} />} />
           <Route 
             path="*" 

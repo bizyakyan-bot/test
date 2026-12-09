@@ -75,6 +75,41 @@ export function scrollToId(id: string, immediate = false) {
 }
 
 /**
+ * Jump to a section right after a page change. The home page keeps growing for a moment
+ * (images, the pinned 3D valley), so keep the section in place until the layout settles,
+ * unless the visitor starts scrolling.
+ */
+export function settleToId(id: string, ms = 2500) {
+  let stop = false;
+  const cancel = () => (stop = true);
+  const opts = { passive: true } as const;
+  window.addEventListener('wheel', cancel, opts);
+  window.addEventListener('touchstart', cancel, opts);
+  window.addEventListener('keydown', cancel);
+  const start = performance.now();
+  const step = () => {
+    const el = document.getElementById(id);
+    if (stop || !el) return done();
+    // Same landing spot as scrollToId: 80px header offset plus the section's scroll-margin.
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const target = Math.round(el.getBoundingClientRect().top + window.scrollY - 80 - margin);
+    if (Math.abs(window.scrollY - target) > 4) {
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+      else window.scrollTo(0, target);
+    }
+    if (performance.now() - start < ms) window.setTimeout(step, 150);
+    else done();
+  };
+  function done() {
+    window.removeEventListener('wheel', cancel);
+    window.removeEventListener('touchstart', cancel);
+    window.removeEventListener('keydown', cancel);
+  }
+  step();
+}
+
+/**
  * Scoped reveal animations for a section.
  *  [data-reveal]        fade + rise
  *  [data-reveal="clip"] image clip-path reveal
