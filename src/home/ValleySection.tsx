@@ -46,7 +46,7 @@ export function ValleySection() {
     const st = ScrollTrigger.create({
       trigger: el,
       start: 'top top',
-      end: () => `+=${window.innerHeight * 2.6}`,
+      end: () => `+=${el.offsetHeight * 2.6}`, // 100svh: stable while the mobile address bar moves
       pin: true,
       scrub: 1,
       anticipatePin: 1,
@@ -59,21 +59,27 @@ export function ValleySection() {
     return () => st.kill();
   }, []);
 
-  // Three.js scene, built lazily once the section is near the viewport
+  // Three.js scene: built while the page is idle after load (so it doesn't hitch mid-scroll),
+  // or right away if the visitor reaches the section first.
   useEffect(() => {
     const wrap = canvasWrap.current;
     if (!wrap) return;
     let cleanup: (() => void) | null = null;
-    const lazy = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || cleanup) return;
-        lazy.disconnect();
-        cleanup = initScene(wrap, progress, labelRefs, placeRefs);
-      },
-      { rootMargin: '150% 0px' },
-    );
+    let cancelled = false;
+    const build = () => {
+      if (cleanup || cancelled) return;
+      lazy.disconnect();
+      cleanup = initScene(wrap, progress, labelRefs, placeRefs);
+    };
+    const lazy = new IntersectionObserver(([entry]) => entry.isIntersecting && build(), { rootMargin: '60% 0px' });
     lazy.observe(wrap);
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+      .requestIdleCallback;
+    const kick = () => (idle ? idle(build, { timeout: 2500 }) : window.setTimeout(build, 1200));
+    const startTimer = window.setTimeout(kick, 1500);
     return () => {
+      cancelled = true;
+      window.clearTimeout(startTimer);
       lazy.disconnect();
       cleanup?.();
     };
@@ -296,12 +302,14 @@ function initScene(
   let raf = 0;
   let shown = false;
 
-  const place = (el: HTMLDivElement | null, anchor: THREE.Vector3, maxDist: number) => {
+  const place = (el: HTMLDivElement | null, anchor: THREE.Vector3, maxDist: number, pin = false) => {
     if (!el) return;
+    // Keep labels below the headline; on tall phone screens the headline takes less of the height.
+    const labelTop = camera.aspect < 0.9 ? (pin ? 0.72 : 0.6) : pin ? 0.45 : 0.3;
     proj.copy(anchor).project(camera);
     // Only label what is reasonably close and below the headline.
     const near = camera.position.distanceTo(anchor) < maxDist;
-    const onScreen = near && proj.z < 1 && Math.abs(proj.x) < 0.95 && proj.y < 0.3 && proj.y > -0.95;
+    const onScreen = near && proj.z < 1 && Math.abs(proj.x) < 0.95 && proj.y < labelTop && proj.y > -0.95;
     const x = (proj.x * 0.5 + 0.5) * wrap.clientWidth;
     const y = (-proj.y * 0.5 + 0.5) * wrap.clientHeight;
     el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%)`;
@@ -329,7 +337,7 @@ function initScene(
       look.lerp(T, 0.8 * Math.exp(-(((u - 1) / 0.12) ** 2)));
     }
     // Portrait screens: tilt down a little so the pin clears the story card.
-    look.y -= camera.aspect < 0.9 ? 7 : camera.aspect < 1.3 ? 3.5 : 0;
+    look.y -= camera.aspect < 0.9 ? 4 : camera.aspect < 1.3 ? 3 : 0;
     camera.position.copy(camPos);
     camera.lookAt(look);
     sky.position.copy(camPos);
@@ -344,7 +352,7 @@ function initScene(
       mk.ring.scale.setScalar(1 + ph * 1.6);
       (mk.ring.material as THREE.MeshBasicMaterial).opacity = 0.75 * (1 - ph);
       mk.group.position.y = mk.base.y + Math.sin(t * 1.4 + i) * 0.08;
-      place(labelRefs.current[i], mk.anchor, 70);
+      place(labelRefs.current[i], mk.anchor, 70, true);
     });
     placeAnchors.forEach((a, i) => place(placeRefs.current[i], a, 120));
 

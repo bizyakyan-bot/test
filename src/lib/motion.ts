@@ -5,6 +5,9 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// iOS/Android show and hide the address bar while scrolling, which fires `resize`.
+// Recomputing every trigger then makes the page jump, so only refresh on real resizes.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger, SplitText };
 
@@ -33,9 +36,15 @@ export function useSmoothScroll() {
 
     // Images and widgets load late and change the page height; keep trigger positions in sync.
     let t = 0;
+    let lastH = document.body.scrollHeight;
     const refresh = () => {
       window.clearTimeout(t);
-      t = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      t = window.setTimeout(() => {
+        const h = document.body.scrollHeight;
+        if (Math.abs(h - lastH) < 2) return; // nothing moved: skip a refresh that could nudge the scroll
+        lastH = h;
+        ScrollTrigger.refresh();
+      }, 250);
     };
     const ro = new ResizeObserver(refresh);
     ro.observe(document.body);
