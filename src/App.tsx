@@ -13,7 +13,7 @@ import { MobileStickyBar } from './components/MobileStickyBar';
 import { CookieBanner } from './components/CookieBanner';
 import { LegalPage } from './components/LegalPage';
 import { LEGAL_LINKS } from './data/legal';
-import { getLenis, scrollToId, settleToId, useSmoothScroll } from './lib/motion';
+import { cancelRestore, getLenis, restoreScroll, scrollToId, settleToId, useIsoLayoutEffect, useSmoothScroll } from './lib/motion';
 import { SiteHeader } from './home/SiteHeader';
 import { HeroSection } from './home/HeroSection';
 import { IntroSection } from './home/IntroSection';
@@ -28,17 +28,65 @@ import { AccommodationsAllPage, ApartmentDetail, BookingPage } from './pages/Sta
 import { NotFoundPage } from './pages/NotFoundPage';
 
 // Scroll to top component that only scrolls on PUSH/REPLACE, not POP (back button)
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
+const SCROLL_KEY = 'svh_scroll';
+
+/**
+ * Scroll position per history entry. New pages start at the top; going back or forward returns
+ * to where the visitor was. The browser cannot do this reliably here because the page is rebuilt
+ * on every route change and Lenis keeps its own scroll position.
+ */
+const ScrollManager = () => {
+  const location = useLocation();
   const navigationType = useNavigationType();
+  // Entries the router did not create itself (first visit, typed URLs) all share the key "default".
+  const entryKey = location.key === 'default' ? `default:${location.pathname}${location.hash}` : location.key;
+  const keyRef = useRef(entryKey);
+  const positions = useRef<Record<string, number>>({});
+  const prevPath = useRef(location.pathname);
 
   useEffect(() => {
-    if (navigationType !== 'POP') {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    try {
+      positions.current = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || '{}');
+    } catch {
+      /* storage blocked */
+    }
+    const onScroll = () => {
+      positions.current[keyRef.current] = Math.round(window.scrollY);
+    };
+    const persist = () => {
+      try {
+        sessionStorage.setItem(SCROLL_KEY, JSON.stringify(positions.current));
+      } catch {
+        /* storage blocked */
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', persist);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', persist);
+    };
+  }, []);
+
+  useIsoLayoutEffect(() => {
+    keyRef.current = entryKey;
+    const pathChanged = prevPath.current !== location.pathname;
+    prevPath.current = location.pathname;
+
+    if (navigationType === 'POP') {
+      const saved = positions.current[entryKey];
+      if (saved !== undefined) restoreScroll(saved);
+      return;
+    }
+    if (pathChanged) {
       // Lenis keeps its own scroll target, so reset it too, or it glides back to the old position.
+      cancelRestore();
       getLenis()?.scrollTo(0, { immediate: true, force: true });
       window.scrollTo(0, 0);
+      positions.current[entryKey] = 0;
     }
-  }, [pathname, navigationType]);
+  }, [entryKey]);
 
   return null;
 };
@@ -377,7 +425,7 @@ export default function App() {
 
   return (
     <HashRouter>
-      <ScrollToTop />
+      <ScrollManager />
       <AppContent onOpenAbout={() => setIsAboutOpen(true)} />
       <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
     </HashRouter>

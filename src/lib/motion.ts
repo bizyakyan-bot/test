@@ -110,6 +110,47 @@ export function settleToId(id: string, ms = 2500) {
 }
 
 /**
+ * Back/forward: put the page back where the visitor left it. The page is rebuilt from scratch
+ * and keeps growing for a moment (images, reveals, the pinned 3D valley), so keep jumping to the
+ * saved position until the page is tall enough and the layout settles, unless the visitor scrolls.
+ */
+let restoreRun = 0;
+export function restoreScroll(y: number, ms = 2500) {
+  const run = ++restoreRun;
+  let stop = false;
+  const cancel = () => (stop = true);
+  const opts = { passive: true } as const;
+  window.addEventListener('wheel', cancel, opts);
+  window.addEventListener('touchstart', cancel, opts);
+  window.addEventListener('keydown', cancel);
+  const start = performance.now();
+  const step = () => {
+    if (stop || run !== restoreRun) return done();
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const target = Math.min(y, Math.max(0, max));
+    if (Math.abs(window.scrollY - target) > 2) {
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(target, { immediate: true, force: true });
+      }
+      window.scrollTo(0, target);
+    }
+    if (performance.now() - start < ms) window.setTimeout(step, 100);
+    else done();
+  };
+  function done() {
+    window.removeEventListener('wheel', cancel);
+    window.removeEventListener('touchstart', cancel);
+    window.removeEventListener('keydown', cancel);
+  }
+  step();
+}
+
+/** Stop a running restore, e.g. when a new page should start at the top. */
+export const cancelRestore = () => void ++restoreRun;
+
+/**
  * Scoped reveal animations for a section.
  *  [data-reveal]        fade + rise
  *  [data-reveal="clip"] image clip-path reveal
