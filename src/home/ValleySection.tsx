@@ -132,28 +132,28 @@ export function ValleySection() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[34%] bg-gradient-to-b from-paper via-paper/55 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-linen to-transparent" />
 
-      <div className="relative z-10 h-full container-x flex flex-col justify-between pt-28 pb-10 md:pb-14 pointer-events-none">
+      <div className="relative z-10 h-full container-x flex flex-col justify-between pt-28 pb-10 md:pb-14 short:pt-[88px] short:pb-4 md:short:pb-4 pointer-events-none">
         <div className="max-w-xl">
-          <p className="eyebrow">The valley</p>
-          <h2 className="display-lg mt-5">
+          <p className="eyebrow short:hidden">The valley</p>
+          <h2 className="display-lg mt-5 short:mt-0 short:!text-[1.6rem]">
             Follow the Soča <em className="italic text-river">downstream</em>
           </h2>
         </div>
 
         <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <div className="relative min-h-[190px] max-w-md">
+          <div className="relative min-h-[190px] max-w-md short:min-h-[96px] short:max-w-sm">
             {STOPS.map((stop, i) => (
               <article
                 key={stop.id}
                 aria-hidden={active !== i}
-                className={`absolute inset-x-0 bottom-0 rounded-[20px] bg-paper/95 md:bg-paper/85 md:backdrop-blur-md p-6 md:p-7 shadow-[0_20px_50px_-24px_rgba(28,36,32,.35)] transition-[opacity,transform] ease-[cubic-bezier(.16,1,.3,1)] ${
+                className={`absolute inset-x-0 bottom-0 rounded-[20px] bg-paper/95 md:bg-paper/85 md:backdrop-blur-md p-6 md:p-7 short:!p-4 shadow-[0_20px_50px_-24px_rgba(28,36,32,.35)] transition-[opacity,transform] ease-[cubic-bezier(.16,1,.3,1)] ${
                   // outgoing card leaves quickly, the next one arrives after it: never two at once
                   active === i ? 'opacity-100 translate-y-0 duration-500 delay-200' : 'opacity-0 translate-y-4 duration-200 delay-0 pointer-events-none'
                 }`}
               >
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-larch">{stop.place}</p>
-                <h3 className="font-display text-2xl md:text-[1.75rem] mt-2 tracking-tight">{stop.title}</h3>
-                <p className="mt-3 text-sm md:text-[0.95rem] text-ink-soft leading-relaxed">{stop.body}</p>
+                <h3 className="font-display text-2xl md:text-[1.75rem] mt-2 tracking-tight short:!text-xl short:mt-1">{stop.title}</h3>
+                <p className="mt-3 text-sm md:text-[0.95rem] text-ink-soft leading-relaxed short:hidden">{stop.body}</p>
               </article>
             ))}
           </div>
@@ -161,7 +161,7 @@ export function ValleySection() {
           <ol className="flex md:flex-col gap-3 md:items-end">
             {STOPS.map((stop, i) => (
               <li key={stop.id} className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em]">
-                <span className={`transition-colors duration-500 hidden md:inline ${active === i ? 'text-ink' : 'text-ink/35'}`}>{stop.place}</span>
+                <span className={`transition-colors duration-500 hidden md:inline ${active === i ? 'text-ink' : 'text-ink/60'}`}>{stop.place}</span>
                 <span className={`h-[3px] rounded-full transition-all duration-500 ${active === i ? 'w-10 bg-river' : 'w-5 bg-ink/20'}`} />
               </li>
             ))}

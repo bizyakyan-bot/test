@@ -36,7 +36,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section ref={root} id="about" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-pine text-paper">
+    <section ref={root} id="about" className="relative flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-pine text-paper">
       <div className="absolute inset-0 overflow-hidden">
         <img
           data-hero-media
@@ -48,7 +48,7 @@ export function HeroSection() {
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,22,19,.55)_0%,rgba(14,22,19,.08)_30%,rgba(14,22,19,.4)_55%,rgba(14,22,19,.88)_100%)]" />
 
-      <div data-hero-copy className="relative z-10 flex h-full flex-col justify-end container-x pb-10 md:pb-14">
+      <div data-hero-copy className="relative z-10 flex flex-1 flex-col justify-end container-x pt-28 pb-10 md:pb-14">
         <p data-hero-fade className="eyebrow !text-glacier mb-6">Apartments · Bovec, Čezsoča &amp; Trnovo</p>
 
         <h1 data-hero-title className="display-xl max-w-[14ch]">

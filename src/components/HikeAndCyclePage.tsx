@@ -1,23 +1,10 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { 
-  Mountain, 
-  Bike, 
-  Compass, 
-  Check, 
-  MapPin, 
-  Clock, 
-  Zap, 
-  ChevronRight,
-  Shield,
-  ExternalLink
-} from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { ArrowUpRight, Bike, Check, Clock, MapPin, Mountain } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PageHero } from '../home/PageHero';
-
+import { useReveal } from '../lib/motion';
 
 export const HikeAndCyclePage = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'all' | 'hiking' | 'cycling'>('all');
 
   // Hiking Trails Data
@@ -140,249 +127,125 @@ export const HikeAndCyclePage = () => {
     }
   ];
 
-  return (
-    <div className="bg-transparent min-h-screen text-ink">
+  const root = useRef<HTMLDivElement>(null);
+  useReveal(root, [activeTab]);
 
-      {/* Hero Header */}
+  const groups = [
+    { key: 'hiking' as const, eyebrow: 'On foot', title: <>Hiking <em className="italic text-river">trails</em></>, lead: 'Gorges, waterfalls and alpine ridges, from easy family walks to big mountain days.', list: hikingTrails },
+    { key: 'cycling' as const, eyebrow: 'On two wheels', title: <>Cycling &amp; <em className="italic text-river">MTB routes</em></>, lead: 'Quiet valley roads, a classic mountain pass and ridge singletrack.', list: cyclingRoutes },
+  ];
+  const tabs = [
+    { key: 'all' as const, label: 'All routes' },
+    { key: 'hiking' as const, label: 'Hiking', icon: Mountain },
+    { key: 'cycling' as const, label: 'Cycling', icon: Bike },
+  ];
+
+  return (
+    <div ref={root} className="w-full overflow-x-clip text-ink">
       <PageHero
         eyebrow="Local guide · Hike & cycle"
-        title={<>Hike & <em className="italic text-larch-soft">Cycle</em></>}
-        lead="Discover handpicked hiking trails, river paths, road cycling passes, and mountain bike singletracks in the Julian Alps."
+        title={<>Hike &amp; <em className="italic text-larch-soft">cycle</em></>}
+        lead="Our favourite trails, river paths, road passes and singletrack in the Julian Alps, with tips from people who ride and walk them."
         image="/images/trail-river.jpg"
-        imageAlt="Hike & Cycle in Bovec"
+        imageAlt="Trail along the Soča river near Bovec"
       />
 
-      {/* Main Content Area */}
-      <div className="py-16 px-4 md:px-16 max-w-7xl mx-auto space-y-16">
-
-        {/* Filter Tab Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            onClick={() => setActiveTab('all')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all ${
-              activeTab === 'all'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            All Trails & Routes
-          </button>
-          <button
-            onClick={() => setActiveTab('hiking')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${
-              activeTab === 'hiking'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            <Mountain size={14} /> Hiking Trails
-          </button>
-          <button
-            onClick={() => setActiveTab('cycling')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${
-              activeTab === 'cycling'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            <Bike size={14} /> Cycling Routes
-          </button>
+      <div className="border-b hairline bg-linen">
+        <div className="container-x flex gap-2 overflow-x-auto py-5">
+          {tabs.map(({ key, label, icon: Icon }) => (
+            <button
+              key={key}
+              onClick={() => setActiveTab(key)}
+              className={`btn shrink-0 !px-4 !py-2.5 ${activeTab === key ? 'btn-dark' : 'btn-ghost'}`}
+              aria-pressed={activeTab === key}
+            >
+              {Icon && <Icon size={15} />} {label}
+            </button>
+          ))}
         </div>
-
-        {/* Rent a Bike Highlight Banner */}
-        <div className="bg-paper rounded-3xl p-8 border border-river/25 bg-paper flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-river uppercase tracking-widest">
-              <Zap size={14} /> In-House E-Bike Rental Available
-            </div>
-            <h3 className="font-display text-2xl sm:text-3xl text-ink tracking-tight">
-              Want to ride the valley on an e-bike?
-            </h3>
-            <p className="text-ink-soft text-sm max-w-2xl font-light">
-              Our two fat-tire e-bikes come delivered to your apartment, with helmet and lock included.
-            </p>
-          </div>
-          <Link
-            to="/#najem-ekoles"
-            className="px-8 py-3.5 rounded-full bg-river hover:bg-river-deep text-paper font-semibold text-xs uppercase tracking-[0.12em] whitespace-nowrap transition-all"
-          >
-            Rent a Bike Now →
-          </Link>
-        </div>
-
-        {/* HIKING TRAILS SECTION */}
-        {(activeTab === 'all' || activeTab === 'hiking') && (
-          <div className="space-y-10">
-            <div className="flex items-center gap-3 border-b border-ink/10 pb-4">
-              <div className="w-10 h-10 rounded-xl bg-river/10 border border-river/25 flex items-center justify-center text-river">
-                <Mountain size={20} />
-              </div>
-              <div>
-                <h2 className="font-display text-3xl text-ink tracking-tight">
-                  Top Recommended Hiking Trails
-                </h2>
-                <p className="text-xs text-ink-soft uppercase tracking-widest">Alpine Gorges, Waterfalls & Mountain Peaks</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {hikingTrails.map((trail) => (
-                <motion.div
-                  key={trail.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="bg-paper rounded-3xl overflow-hidden border border-ink/10 hover:border-river/40 transition-all shadow-2xl flex flex-col justify-between group bg-linen"
-                >
-                  <div className="relative h-60 overflow-hidden">
-                    <img 
-                      src={trail.image} 
-                      alt={trail.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-pine/85 via-pine/30 to-transparent" />
-                    
-                    <div className="absolute top-4 left-4">
-                      <span className={`px-3 py-1 rounded-full font-semibold text-[11px] uppercase tracking-[0.12em] bg-paper/90 text-ink backdrop-blur-md`}>
-                        {trail.difficulty}
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-4 left-6 right-6">
-                      <h3 className="font-display text-2xl text-paper tracking-tight group-hover:text-larch-soft transition-colors">
-                        {trail.name}
-                      </h3>
-                      <p className="text-paper/75 text-xs mt-1">{trail.highlight}</p>
-                    </div>
-                  </div>
-
-                  <div className="p-6 space-y-6 flex-1 flex flex-col justify-between">
-                    <p className="text-ink-soft text-sm font-light leading-relaxed">
-                      {trail.description}
-                    </p>
-
-                    <div className="grid grid-cols-3 gap-2 py-3 border-y border-ink/10 text-center">
-                      <div>
-                        <p className="text-[10px] uppercase text-river font-bold tracking-widest">Distance</p>
-                        <p className="text-xs font-bold text-ink mt-0.5">{trail.distance}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] uppercase text-river font-bold tracking-widest">Duration</p>
-                        <p className="text-xs font-bold text-ink mt-0.5">{trail.duration}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] uppercase text-river font-bold tracking-widest">Elevation</p>
-                        <p className="text-xs font-bold text-ink mt-0.5">{trail.elevation}</p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <p className="text-xs uppercase font-bold text-ink-soft tracking-wider">Local Tips & Highlights:</p>
-                      <ul className="space-y-1.5">
-                        {trail.tips.map((tip, idx) => (
-                          <li key={idx} className="flex items-center text-xs text-ink-soft">
-                            <Check size={14} className="text-river mr-2 flex-shrink-0" />
-                            <span>{tip}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* CYCLING ROUTES SECTION */}
-        {(activeTab === 'all' || activeTab === 'cycling') && (
-          <div className="space-y-10 pt-8">
-            <div className="flex items-center gap-3 border-b border-ink/10 pb-4">
-              <div className="w-10 h-10 rounded-xl bg-river/10 border border-river/25 flex items-center justify-center text-river">
-                <Bike size={20} />
-              </div>
-              <div>
-                <h2 className="font-display text-3xl text-ink tracking-tight">
-                  Top Cycling & Mountain Bike Routes
-                </h2>
-                <p className="text-xs text-ink-soft uppercase tracking-widest">Valley Paths, Mountain Passes & MTB Trails</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {cyclingRoutes.map((route) => (
-                <motion.div
-                  key={route.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="bg-paper rounded-3xl overflow-hidden border border-ink/10 hover:border-river/40 transition-all shadow-2xl flex flex-col justify-between group bg-linen"
-                >
-                  <div className="relative h-60 overflow-hidden">
-                    <img 
-                      src={route.image} 
-                      alt={route.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-pine/85 via-pine/30 to-transparent" />
-                    
-                    <div className="absolute top-4 left-4">
-                      <span className={`px-3 py-1 rounded-full font-semibold text-[11px] uppercase tracking-[0.12em] bg-paper/90 text-ink backdrop-blur-md`}>
-                        {route.difficulty}
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-4 left-6 right-6">
-                      <h3 className="font-display text-2xl text-paper tracking-tight group-hover:text-larch-soft transition-colors">
-                        {route.name}
-                      </h3>
-                      <p className="text-paper/75 text-xs mt-1">{route.highlight}</p>
-                    </div>
-                  </div>
-
-                  <div className="p-6 space-y-6 flex-1 flex flex-col justify-between">
-                    <p className="text-ink-soft text-sm font-light leading-relaxed">
-                      {route.description}
-                    </p>
-
-                    <div className="grid grid-cols-3 gap-2 py-3 border-y border-ink/10 text-center">
-                      <div>
-                        <p className="text-[10px] uppercase text-river font-bold tracking-widest">Distance</p>
-                        <p className="text-xs font-bold text-ink mt-0.5">{route.distance}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] uppercase text-river font-bold tracking-widest">Duration</p>
-                        <p className="text-xs font-bold text-ink mt-0.5">{route.duration}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] uppercase text-river font-bold tracking-widest">Elevation</p>
-                        <p className="text-xs font-bold text-ink mt-0.5">{route.elevation}</p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <p className="text-xs uppercase font-bold text-ink-soft tracking-wider">Route Highlights & Tips:</p>
-                      <ul className="space-y-1.5">
-                        {route.tips.map((tip, idx) => (
-                          <li key={idx} className="flex items-center text-xs text-ink-soft">
-                            <Check size={14} className="text-river mr-2 flex-shrink-0" />
-                            <span>{tip}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        )}
-
       </div>
+
+      {groups
+        .filter((g) => activeTab === 'all' || activeTab === g.key)
+        .map((g, gi) => (
+          <section key={g.key} className={`py-[clamp(56px,7vw,104px)] ${gi % 2 ? 'bg-paper' : 'bg-linen'}`}>
+            <div className="container-x">
+              <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end md:mb-16">
+                <div className="lg:col-span-7">
+                  <p data-reveal className="eyebrow mb-6">{g.eyebrow}</p>
+                  <h2 data-split className="display-lg">{g.title}</h2>
+                </div>
+                <p data-reveal className="lead lg:col-span-5 lg:pb-2">{g.lead}</p>
+              </div>
+
+              <div className="grid gap-x-6 gap-y-16 md:grid-cols-2">
+                {g.list.map((t) => (
+                  <article key={t.id} className="group flex flex-col">
+                    <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-sand">
+                      <img
+                        src={t.image}
+                        alt={t.name}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink backdrop-blur">
+                        {t.difficulty}
+                      </span>
+                    </div>
+                    <div data-reveal className="mt-6 flex flex-1 flex-col">
+                      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-larch">{t.highlight}</p>
+                      <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-tight tracking-tight">{t.name}</h3>
+                      <p className="mt-3 leading-relaxed text-ink-soft">{t.description}</p>
+                      <dl className="mt-6 grid grid-cols-3 border-y hairline py-4">
+                        {[
+                          ['Distance', t.distance, MapPin],
+                          ['Time', t.duration, Clock],
+                          ['Climb', t.elevation, Mountain],
+                        ].map(([label, value, Icon]: any) => (
+                          <div key={label} className="pr-3">
+                            <dt className="flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-ink-soft sm:text-[0.7rem] sm:tracking-[0.16em]">
+                              <Icon size={13} className="text-river" /> {label}
+                            </dt>
+                            <dd className="mt-1.5 text-sm font-medium text-ink">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <ul className="mt-5 grid gap-2 text-sm text-ink-soft">
+                        {t.tips.map((tip) => (
+                          <li key={tip} className="flex items-start gap-2.5">
+                            <Check size={15} className="mt-0.5 flex-none text-river" /> {tip}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
+      <section className="bg-paper pb-[clamp(56px,7vw,104px)] pt-4">
+        <div className="container-x">
+          <div data-reveal className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-pine p-8 text-paper md:p-12 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="eyebrow !text-glacier mb-4">Our e-bikes</p>
+              <h3 className="font-display text-[clamp(1.9rem,3vw,2.6rem)] leading-tight tracking-tight">
+                Ride the valley <em className="italic text-larch-soft">without the climb</em>
+              </h3>
+              <p className="mt-4 max-w-xl leading-relaxed text-paper/70">
+                Our two fat-tyre e-bikes are delivered to your apartment, with helmets and locks included.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:text-right">
+              <Link to="/#najem-ekoles" className="btn btn-light">
+                Rent an e-bike <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

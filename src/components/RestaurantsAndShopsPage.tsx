@@ -1,20 +1,7 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { 
-  Utensils, 
-  Coffee, 
-  ShoppingBag, 
-  MapPin, 
-  Clock, 
-  Check, 
-  ExternalLink, 
-  Star, 
-  Compass,
-  Heart
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { ArrowUpRight, Check, Clock, Coffee, MapPin, ShoppingBag, Utensils } from 'lucide-react';
 import { PageHero } from '../home/PageHero';
-
+import { useReveal } from '../lib/motion';
 
 export const RestaurantsAndShopsPage = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'coffee' | 'dining' | 'shops'>('all');
@@ -155,216 +142,126 @@ export const RestaurantsAndShopsPage = () => {
     return true;
   });
 
-  return (
-    <div className="bg-transparent min-h-screen text-ink">
+  const root = useRef<HTMLDivElement>(null);
+  useReveal(root, [activeCategory]);
 
-      {/* Hero Header */}
+  const tabs = [
+    { key: 'all' as const, label: 'Everything' },
+    { key: 'coffee' as const, label: 'Coffee', icon: Coffee },
+    { key: 'dining' as const, label: 'Restaurants', icon: Utensils },
+    { key: 'shops' as const, label: 'Shops', icon: ShoppingBag },
+  ];
+  const k = kavarnaJulian;
+
+  return (
+    <div ref={root} className="w-full overflow-x-clip text-ink">
       <PageHero
         eyebrow="Local guide · Food & shops"
-        title={<>Restaurants & <em className="italic text-larch-soft">Shops</em></>}
-        lead="Discover host-recommended dining, coffee spots like Kavarna Julian, local sheep cheese boutiques, and essential outdoor shops."
+        title={<>Where we <em className="italic text-larch-soft">eat &amp; shop</em></>}
+        lead="Our own list for Bovec and Čezsoča: coffee on the square, village inns, local cheese and the shops you'll need for the mountains."
         image="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80"
-        imageAlt="Restaurants & Shops in Bovec"
+        imageAlt="Café terrace in Bovec"
       />
 
-      {/* Main Content Area */}
-      <div className="py-16 px-4 md:px-16 max-w-7xl mx-auto space-y-16">
-
-        {/* Filter Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all ${
-              activeCategory === 'all'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            All Locations
-          </button>
-          <button
-            onClick={() => setActiveCategory('coffee')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${
-              activeCategory === 'coffee'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            <Coffee size={14} /> Coffee & Pastries
-          </button>
-          <button
-            onClick={() => setActiveCategory('dining')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${
-              activeCategory === 'dining'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            <Utensils size={14} /> Restaurants & Dining
-          </button>
-          <button
-            onClick={() => setActiveCategory('shops')}
-            className={`px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${
-              activeCategory === 'shops'
-                ? 'bg-river text-paper'
-                : 'bg-linen border border-ink/10 text-ink-soft hover:text-ink hover:bg-sand'
-            }`}
-          >
-            <ShoppingBag size={14} /> Markets & Gear Shops
-          </button>
-        </div>
-
-        {/* HOST'S #1 FEATURED SPOT: KAVARNA JULIAN */}
-        {(activeCategory === 'all' || activeCategory === 'coffee') && (
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-paper rounded-3xl overflow-hidden border border-river/30 bg-paper shadow-2xl"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-              <div className="lg:col-span-6 relative h-64 lg:h-full min-h-[300px]">
-                <img 
-                  src={kavarnaJulian.image} 
-                  alt={kavarnaJulian.name} 
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute top-4 left-4 bg-river text-paper font-semibold text-[11px] uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
-                  <Star size={14} className="fill-paper" /> Host’s #1 Coffee Pick
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 p-6 sm:p-8 md:p-10 space-y-6 flex flex-col justify-between">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-xs text-river font-bold uppercase tracking-widest">
-                    <Coffee size={16} /> Bovec Town Center Square
-                  </div>
-
-                  <h3 className="font-display text-3xl sm:text-4xl text-ink tracking-tight">
-                    {kavarnaJulian.name}
-                  </h3>
-
-                  <div className="p-3.5 rounded-xl bg-river/10 border border-river/20 text-river text-xs font-medium leading-relaxed">
-"{kavarnaJulian.recommendationNote}"
-                  </div>
-
-                  <p className="text-ink-soft text-sm font-light leading-relaxed">
-                    {kavarnaJulian.description}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-ink-soft pt-2">
-                    <div className="flex items-center gap-2">
-                      <MapPin size={14} className="text-river flex-shrink-0" />
-                      <span>{kavarnaJulian.distance}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock size={14} className="text-river flex-shrink-0" />
-                      <span>{kavarnaJulian.hours}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {kavarnaJulian.highlights.slice(0, 2).map((h, idx) => (
-                      <span key={idx} className="bg-linen text-ink text-xs px-2.5 py-1 rounded-lg">
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={kavarnaJulian.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-river hover:bg-river-deep text-paper font-semibold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-all"
-                  >
-                    <span>Open in Maps</span>
-                    <ExternalLink size={14} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {/* SPOTS GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredSpots.map((spot, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-paper rounded-3xl overflow-hidden border border-ink/10 hover:border-river/40 transition-all shadow-2xl flex flex-col justify-between group bg-linen"
+      <div className="border-b hairline bg-linen">
+        <div className="container-x flex gap-2 overflow-x-auto py-5">
+          {tabs.map(({ key, label, icon: Icon }) => (
+            <button
+              key={key}
+              onClick={() => setActiveCategory(key)}
+              className={`btn shrink-0 !px-4 !py-2.5 ${activeCategory === key ? 'btn-dark' : 'btn-ghost'}`}
+              aria-pressed={activeCategory === key}
             >
-              <div className="relative h-56 overflow-hidden">
-                <img 
-                  src={spot.image} 
-                  alt={spot.name} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-pine/85 via-pine/30 to-transparent" />
-                
-                <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 rounded-full bg-paper/90 backdrop-blur-md text-river font-semibold text-[11px] uppercase tracking-[0.12em] border border-river/25">
-                    {spot.tag}
-                  </span>
-                </div>
+              {Icon && <Icon size={15} />} {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-                <div className="absolute bottom-4 left-6 right-6">
-                  <h3 className="font-display text-2xl text-paper tracking-tight group-hover:text-larch-soft transition-colors">
-                    {spot.name}
-                  </h3>
-                </div>
+      {(activeCategory === 'all' || activeCategory === 'coffee') && (
+        <section className="bg-linen pt-[clamp(56px,7vw,104px)]">
+          <div className="container-x">
+            <article className="grid overflow-hidden rounded-[28px] bg-pine text-paper lg:grid-cols-12">
+              <div data-reveal="clip" className="relative min-h-[280px] overflow-hidden lg:col-span-6 lg:min-h-[480px]">
+                <img src={k.image} alt={`${k.name}, Bovec`} loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
               </div>
-
-              <div className="p-6 space-y-6 flex-1 flex flex-col justify-between">
-                <p className="text-ink-soft text-sm font-light leading-relaxed">
-                  {spot.description}
-                </p>
-
-                <div className="space-y-2 text-xs text-ink-soft py-2 border-y border-ink/10">
-                  <div className="flex items-center gap-2">
-                    <MapPin size={14} className="text-river flex-shrink-0" />
-                    <span>{spot.distance}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock size={14} className="text-river flex-shrink-0" />
-                    <span>{spot.hours}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p className="text-[11px] uppercase font-bold text-ink-soft tracking-wider">Highlights:</p>
-                  <ul className="space-y-1">
-                    {spot.highlights.map((h, idx) => (
-                      <li key={idx} className="flex items-center text-xs text-ink-soft">
-                        <Check size={14} className="text-river mr-2 flex-shrink-0" />
-                        <span>{h}</span>
-                      </li>
+              <div data-reveal className="flex flex-col justify-between gap-10 p-8 md:p-12 lg:col-span-6">
+                <div>
+                  <p className="eyebrow !text-glacier mb-5">Our first stop every morning</p>
+                  <h2 className="font-display text-[clamp(2.2rem,3.6vw,3.2rem)] leading-[1.05] tracking-tight">
+                    Kavarna <em className="italic text-larch-soft">Julian</em>
+                  </h2>
+                  <p className="mt-5 leading-relaxed text-paper/75">{k.description}</p>
+                  <ul className="mt-6 grid gap-2 text-sm text-paper/75 sm:grid-cols-2">
+                    {k.highlights.map((h) => (
+                      <li key={h} className="flex items-center gap-2.5"><Check size={15} className="flex-none text-glacier" /> {h}</li>
                     ))}
                   </ul>
                 </div>
-
-                <div className="pt-4 border-t border-ink/10">
-                  <a
-                    href={spot.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-3 rounded-xl bg-linen hover:bg-river-deep hover:text-paper border border-ink/10 hover:border-river text-ink font-bold text-xs uppercase tracking-widest inline-flex items-center justify-center gap-2 transition-all"
-                  >
-                    <span>View Location on Map</span>
-                    <ExternalLink size={14} />
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 pt-6">
+                  <div className="grid gap-1.5 text-sm text-paper/70">
+                    <span className="flex items-center gap-2"><MapPin size={14} className="text-glacier" /> {k.distance}</span>
+                    <span className="flex items-center gap-2"><Clock size={14} className="text-glacier" /> {k.hours}</span>
+                  </div>
+                  <a href={k.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+                    Open in Maps <ArrowUpRight size={15} />
                   </a>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </article>
+          </div>
+        </section>
+      )}
 
-      </div>
+      {filteredSpots.length > 0 && (
+        <section className="bg-linen py-[clamp(56px,7vw,104px)]">
+          <div className="container-x">
+            <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end md:mb-16">
+              <div className="lg:col-span-7">
+                <p data-reveal className="eyebrow mb-6">Around Bovec</p>
+                <h2 data-split className="display-lg">
+                  {activeCategory === 'shops' ? <>Shops &amp; <em className="italic text-river">supplies</em></> :
+                   activeCategory === 'dining' ? <>Places <em className="italic text-river">to eat</em></> :
+                   <>Inns, bistros <em className="italic text-river">&amp; shops</em></>}
+                </h2>
+              </div>
+              <p data-reveal className="lead lg:col-span-5 lg:pb-2">
+                Opening hours change with the season, so check before you go, or ask us.
+              </p>
+            </div>
+
+            <div className="grid gap-x-6 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+              {filteredSpots.map((s) => (
+                <article key={s.name} className="group flex flex-col">
+                  <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-sand">
+                    <img
+                      src={s.image}
+                      alt={s.name}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]"
+                    />
+                  </div>
+                  <div data-reveal className="mt-6 flex flex-1 flex-col">
+                    <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-larch">{s.tag}</p>
+                    <h3 className="mt-3 font-display text-[clamp(1.6rem,2.2vw,2rem)] leading-tight tracking-tight">{s.name}</h3>
+                    <p className="mt-3 leading-relaxed text-ink-soft">{s.description}</p>
+                    <div className="mt-5 grid gap-1.5 border-t hairline pt-4 text-sm text-ink-soft">
+                      <span className="flex items-center gap-2"><MapPin size={14} className="text-river" /> {s.distance}</span>
+                      <span className="flex items-center gap-2"><Clock size={14} className="text-river" /> {s.hours}</span>
+                    </div>
+                    <div className="mt-auto pt-6">
+                      <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !py-3">
+                        Open in Maps <ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

@@ -3,12 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, BedDouble, Bike, CalendarDays, MapPin, Maximize2, MessageCircle, Tag } from 'lucide-react';
 import { apartments } from '../data';
 import { useReveal } from '../lib/motion';
-
-const TAGLINES: Record<string, string> = {
-  'Čezsoča': 'Two bedrooms, two terraces, five minutes on foot to the river beach.',
-  'Soča': 'A cosy garden apartment in the upper valley, with the mountains right outside.',
-  'Trnovo ob Soči': 'Room for the whole crew between Bovec and Kobarid.',
-};
+import { TAGLINES } from './stayInfo';
 
 const BENEFITS = [
   { icon: Tag, title: 'Our best rate', text: 'No platform service fees on top.' },

@@ -1,7 +1,7 @@
 // Legal pages: DRAFTS FOR REVIEW. The owner checks them (ideally with a lawyer) and fills in
 // the fields marked [to be completed]. Until then every page shows `draftNote`.
 
-export const UPDATED = '9 December 2026';
+export const UPDATED = '10 December 2026';
 
 /** Shown on top of every legal page until the texts have been reviewed. */
 export const draftNote = 'Draft for review: this text has not yet been legally reviewed.';
@@ -64,7 +64,7 @@ export const legal: Record<LegalId, LegalDoc> = {
           'Booking.com and Airbnb: if you book through them, they are independent controllers under their own privacy policies.',
           'Google (Gmail): our email account, where your messages arrive.',
           'Public authorities: the police and the municipality receive the guest registration and tourist tax data the law requires.',
-          'Some photos on this site are loaded from external image servers (Booking.com, Unsplash and our image host). Your browser then shares your IP address with them, as with any website.',
+          'Some photos on this site are loaded from external image servers (Booking.com, Unsplash, our image host images.higgs.ai, and on the food & shops page also Wikimedia Commons, spar.si and slovenec.org). Your browser then shares your IP address with them, as with any website.',
           'Some of these providers may process data outside the EU (for example in the USA) on the basis of the EU standard contractual clauses or the EU-US Data Privacy Framework. We do not sell your data and do not use it for advertising.',
         ],
       },
@@ -102,8 +102,7 @@ export const legal: Record<LegalId, LegalDoc> = {
         h: 'Necessary storage',
         p: [
           'Your cookie choice (socavalley_cookie_consent): remembers what you chose in the cookie banner, so we do not ask again.',
-          'Guest shop cart (jbizjak_cart): remembers the items you added to the cart.',
-          'Both are stored only in your browser (local storage), contain no personal data and do not need consent.',
+          'It is stored only in your browser (local storage), contains no personal data and does not need consent.',
         ],
       },
       {
@@ -205,27 +204,55 @@ export const legal: Record<LegalId, LegalDoc> = {
   },
 
   accessibility: {
-    title: 'Accessibility',
-    intro: 'We want everyone to be able to plan a stay with us.',
+    title: 'Accessibility statement',
+    intro: 'We want everyone to be able to find, compare and book a stay with us. This statement covers socavalley-stays.com.',
     sections: [
       {
-        h: 'What we do',
+        h: 'Standard we follow',
         p: [
-          'The site works with a keyboard and screen readers, images have text descriptions, and text has sufficient contrast.',
+          'We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the level required by the European standard EN 301 549 and the Slovenian Act on the accessibility of products and services for persons with disabilities (ZDPSI), which implements the European Accessibility Act.',
+        ],
+      },
+      {
+        h: 'Compliance status',
+        p: [
+          'The site is partially compliant: our own pages meet the standard as far as we know, with the exceptions listed below.',
+        ],
+      },
+      {
+        h: 'What we have done',
+        p: [
+          'All pages can be used with a keyboard alone, with a visible focus outline and a "Skip to content" link at the top.',
+          'Pages have one main heading and a logical heading order; images have text descriptions and buttons and links have names that screen readers announce.',
+          'Text meets the WCAG AA contrast ratio of at least 4.5:1, and the layout works from 280 px wide screens (folded phones) up to large monitors, and when zoomed to 200%.',
           'If your device is set to reduce motion, the site turns off its scroll animations.',
+          'Forms have labels, and the required consent box is a real, keyboard-operable checkbox.',
         ],
       },
       {
         h: 'Known limitations',
-        p: ['The 3D map of the valley is decorative; the same information about each apartment is available as text. The booking calendar is provided by Bentral and may not be fully accessible.'],
+        p: [
+          'The booking form and availability calendar are provided by Bentral and loaded from their servers. We cannot change them and they may not be fully accessible. If they do not work for you, call or write to us and we will take your booking directly, at the same price.',
+          'The 3D map of the valley is decorative. The same information about each apartment is available as text on the page.',
+          'Some descriptions of the apartments are long. Each apartment page starts with a short summary.',
+        ],
       },
       {
-        h: 'Need help?',
-        p: [`If something on the site does not work for you, call or write to us (${CONTACT}) and we will help you book directly. You can also tell us about the problem so we can fix it.`],
+        h: 'Feedback and help',
+        p: [
+          `If something on the site does not work for you, or you need information in another format, contact us at ${CONTACT}. We reply within 5 working days and will help you book directly.`,
+          'If you have specific access needs in the apartments (for example stairs or parking), ask us before booking and we will tell you honestly what each apartment offers.',
+        ],
       },
       {
-        h: 'About the apartments',
-        p: ['If you have specific access needs (for example stairs or parking), ask us before booking and we will tell you honestly what each apartment offers.'],
+        h: 'Enforcement',
+        p: [
+          'If you are not satisfied with our reply, you can contact the authority that supervises accessibility of services in Slovenia, the Market Inspectorate of the Republic of Slovenia (Tržni inšpektorat Republike Slovenije, www.gov.si).',
+        ],
+      },
+      {
+        h: 'About this statement',
+        p: [`This statement was prepared on ${UPDATED} based on our own review of the site (automated checks and manual testing with keyboard and different screen sizes). We review it whenever we change the site.`],
       },
     ],
   },

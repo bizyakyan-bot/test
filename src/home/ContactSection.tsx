@@ -59,7 +59,7 @@ export function ContactSection() {
                     <Icon size={18} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper/50">{label}</span>
+                    <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper/60">{label}</span>
                     <span className="block font-display text-lg sm:text-xl md:text-2xl mt-1 break-words leading-snug">{value}</span>
                   </span>
                   <ArrowUpRight size={20} className="shrink-0 text-paper/40 transition-all duration-500 group-hover:text-paper group-hover:rotate-45" />

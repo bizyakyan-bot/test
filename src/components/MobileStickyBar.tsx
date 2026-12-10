@@ -12,7 +12,7 @@ export const MobileStickyBar = (_props: { onOpenExperienceModal?: () => void }) 
         <Link to="/#najem-ekoles" aria-label="E-bike rental" className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-ink active:scale-95 transition-transform">
           <Bike size={19} />
         </Link>
-        <Link to="/accommodations/all" className="btn btn-primary flex-1 !py-3.5">
+        <Link to="/accommodations/all" className="btn btn-primary min-w-0 flex-1 whitespace-nowrap !px-4 !py-3.5">
           Book a stay <ArrowUpRight size={16} />
         </Link>
       </div>

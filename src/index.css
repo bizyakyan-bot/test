@@ -3,6 +3,9 @@
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 @import '@fontsource-variable/hanken-grotesk/index.css';
 @import "tailwindcss";
+
+/* phones held sideways: very little height to work with */
+@custom-variant short (@media (max-height: 520px) and (orientation: landscape));
 @plugin "@tailwindcss/typography";
 
 /* ─────────────────────────────────────────────
@@ -12,8 +15,6 @@
 @theme {
   --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
-  /* legacy heading font, still used by not-yet-redesigned subpages */
-  --font-heading: var(--font-sans);
 
   --color-linen: #f4efe6;
   --color-paper: #fbf8f3;
@@ -26,14 +27,9 @@
   --color-river: #1f6b60;
   --color-river-deep: #15514a;
   --color-glacier: #8fc4b8;
-  --color-larch: #b5713f;
+  --color-larch: #94562a;
   --color-larch-soft: #e9d3bd;
 
-  /* legacy tokens (subpages) */
-  --color-forest: #0b1a1c;
-  --color-accent: #10b981;
-  --color-beige: #061011;
-  --color-emerald-glow: #34d399;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -221,43 +217,6 @@ html.lenis, html.lenis body { height: auto; }
   .marquee-track { animation: none; }
 }
 
-/* ─────────────────────────────────────────────
-   Legacy dark theme — subpages & embedded widgets
-   that are not redesigned yet live inside .legacy-dark
-   ───────────────────────────────────────────── */
-.legacy-dark {
-  background: #0a1412;
-  color: #f1f5f9;
-  font-family: var(--font-sans);
-}
-
-.glow-text-emerald {
-  text-shadow: 0 0 10px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.2);
-}
-.glow-shadow-emerald {
-  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
-}
-.glass-panel {
-  background: rgba(11, 26, 28, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(16, 185, 129, 0.12);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-}
-.glass-panel:hover {
-  background: rgba(11, 26, 28, 0.6);
-  border-color: rgba(16, 185, 129, 0.25);
-}
-.glass-panel-heavy {
-  background: rgba(8, 19, 21, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-}
-.hero-gradient-overlay {
-  background: linear-gradient(180deg, rgba(6, 16, 17, 0.2) 0%, rgba(6, 16, 17, 0.8) 100%);
-}
-
 @layer utilities {
   .custom-scrollbar {
     scrollbar-width: none;
@@ -286,4 +245,38 @@ html.lenis, html.lenis body { height: auto; }
       border-radius: 20px;
     }
   }
+}
+
+/* Long apartment descriptions (markdown) in the site's type style */
+.stay-prose { color: var(--color-ink-soft); font-size: 1.05rem; line-height: 1.75; }
+.stay-prose > * + * { margin-top: 1.1em; }
+.stay-prose h1, .stay-prose h2, .stay-prose h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  margin-top: 2em;
+}
+.stay-prose strong { color: var(--color-ink); font-weight: 600; }
+.stay-prose ul, .stay-prose ol { padding-left: 1.2em; }
+.stay-prose ul { list-style: none; padding-left: 0; }
+.stay-prose ul li { position: relative; padding-left: 1.4em; }
+.stay-prose ul li + li, .stay-prose ol li + li { margin-top: 0.5em; }
+.stay-prose ul li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.55em; height: 1px; background: var(--color-river);
+}
+.stay-prose ol { list-style: decimal; }
+.stay-prose ol li::marker { color: var(--color-river); font-weight: 600; }
+.stay-prose a { color: var(--color-river); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7) */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-river);
+  outline-offset: 3px;
+}
+:where(.bg-pine, .bg-ink, .bg-river) :where(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--color-glacier);
 }

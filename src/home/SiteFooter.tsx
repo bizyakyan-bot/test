@@ -37,7 +37,7 @@ export function SiteFooter() {
           </div>
           {COLS.map((col) => (
             <div key={col.title} className="md:col-span-3">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper/45">{col.title}</p>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper/60">{col.title}</p>
               <ul className="mt-5 grid gap-3">
                 {col.links.map((l) => (
                   <li key={l.to}>
@@ -49,11 +49,11 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <p aria-hidden="true" className="mt-12 font-display font-light leading-[0.8] tracking-[-0.05em] text-[clamp(3.5rem,13vw,12rem)] text-paper/[0.06] select-none whitespace-nowrap">
+        <p aria-hidden="true" className="mt-12 font-display font-light leading-[0.8] tracking-[-0.05em] text-[clamp(2.5rem,13vw,12rem)] text-paper/[0.06] select-none whitespace-nowrap">
           Soča Valley
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-t border-paper/10 pt-6 text-xs text-paper/45">
+        <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-t border-paper/10 pt-6 text-xs text-paper/60">
           <p>© {new Date().getFullYear()} Soca Valley Hub · Brdo 24, 5230 Bovec, Slovenia</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((l) => (

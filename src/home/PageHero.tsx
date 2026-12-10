@@ -38,7 +38,7 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt, children, comp
   return (
     <section
       ref={root}
-      className={`relative overflow-hidden bg-pine text-paper ${compact ? 'h-[58svh] min-h-[440px]' : 'h-[76svh] min-h-[540px]'}`}
+      className={`relative flex flex-col overflow-hidden bg-pine text-paper ${compact ? 'min-h-[max(58svh,440px)]' : 'min-h-[max(76svh,540px)]'}`}
     >
       <div className="absolute inset-0 overflow-hidden">
         <img
@@ -52,7 +52,7 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt, children, comp
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,22,19,.5)_0%,rgba(14,22,19,.05)_35%,rgba(14,22,19,.35)_60%,rgba(14,22,19,.85)_100%)]" />
 
-      <div className="relative z-10 flex h-full flex-col justify-end container-x pb-10 md:pb-14">
+      <div className="relative z-10 flex flex-1 flex-col justify-end container-x pt-28 pb-10 md:pb-14">
         <p data-ph-fade className="eyebrow !text-paper/85 mb-5">{eyebrow}</p>
         <h1 data-ph-title className="display-lg max-w-[18ch]">{title}</h1>
         {(lead || children) && (

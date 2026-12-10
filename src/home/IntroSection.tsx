@@ -48,10 +48,10 @@ export function IntroSection() {
 
           <dl className="mt-10 md:mt-14 grid grid-cols-2 lg:grid-cols-4 border-t hairline" data-stagger>
             {STATS.map((s, i) => (
-              <div key={i} className={`pt-8 pb-2 pr-6 ${i > 0 ? 'lg:border-l lg:pl-8 hairline' : ''} ${i % 2 === 1 ? 'border-l pl-6 hairline lg:pl-8' : ''}`}>
+              <div key={i} className={`pt-8 pb-2 pr-4 sm:pr-6 ${i > 0 ? 'lg:border-l lg:pl-8 hairline' : ''} ${i % 2 === 1 ? 'border-l pl-4 sm:pl-6 hairline lg:pl-8' : ''}`}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="font-display text-[clamp(2.75rem,5vw,4.5rem)] font-light leading-none text-river tracking-tight">
+                  <span className="whitespace-nowrap font-display text-[clamp(2rem,11.5vw,2.75rem)] md:text-[clamp(2.75rem,5vw,4.5rem)] font-light leading-none text-river tracking-tight">
                     {s.value === 0 ? (
                       'Free'
                     ) : (

@@ -41,12 +41,17 @@ const CATEGORIES = [
 
 export const ShopSection = ({
   onOpenProductDetail,
+  asPage = false,
 }: {
   onOpenProductDetail: (product: ShopProduct) => void;
+  /** On its own page the section title is the page's h1. */
+  asPage?: boolean;
   onAddToCart?: unknown;
   cartItemsCount?: number;
   onOpenCart?: unknown;
 }) => {
+  const Heading = asPage ? 'h1' : 'h2';
+  const ItemHeading = asPage ? 'h2' : 'h3';
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState<(typeof CATEGORIES)[number]['id']>('all');
   useReveal(root);
@@ -70,9 +75,9 @@ export const ShopSection = ({
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end mb-12 md:mb-16">
           <div className="lg:col-span-7">
             <p data-reveal className="eyebrow mb-6">Guest shop</p>
-            <h2 data-split className="display-lg text-ink">
+            <Heading data-split className="display-lg text-ink">
               Take a piece of <em className="italic text-river">the valley</em> home
-            </h2>
+            </Heading>
           </div>
           <p data-reveal className="lead lg:col-span-5">
             Our own Soca Valley Hub caps and organic-cotton tees. Try them on and buy them during your stay, just ask your host.
@@ -135,7 +140,7 @@ export const ShopSection = ({
                     <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink-soft">
                       {p.category === 't-shirts' ? 'T-shirt' : 'Cap'}
                     </p>
-                    <h3 className="font-display text-[1.4rem] leading-tight tracking-tight text-ink mt-1.5">{p.name}</h3>
+                    <ItemHeading className="font-display text-[1.4rem] leading-tight tracking-tight text-ink mt-1.5">{p.name}</ItemHeading>
                   </div>
                   <p className="font-display text-[1.4rem] text-ink whitespace-nowrap">€{p.price.toFixed(0)}</p>
                 </div>
@@ -238,7 +243,7 @@ export const ProductDetailModal = ({
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-larch">
                 {product.category === 't-shirts' ? 'T-shirt' : 'Cap'}
               </p>
-              <h3 className="font-display text-3xl md:text-4xl tracking-tight mt-3 pr-10">{product.name}</h3>
+              <h2 className="font-display text-3xl md:text-4xl tracking-tight mt-3 pr-10">{product.name}</h2>
               <p className="font-display text-2xl text-river mt-3">€{product.price.toFixed(2)}</p>
               <p className="mt-5 text-ink-soft leading-relaxed">{product.description}</p>
 
