@@ -14,7 +14,6 @@ export const HikeAndCyclePage = () => {
       name: 'Soča Trail (Soška Pot)',
       category: 'hiking',
       difficulty: 'Easy to Moderate',
-      diffColor: 'bg-river/15 text-river border-river/30',
       distance: '25 km total (Modular 8 km sections)',
       duration: '2 - 7 hrs',
       elevation: '+350m',
@@ -28,7 +27,6 @@ export const HikeAndCyclePage = () => {
       name: 'Slap Virje & Glijun Spring',
       category: 'hiking',
       difficulty: 'Easy Family Walk',
-      diffColor: 'bg-river/15 text-river border-river/30',
       distance: '3.5 km roundtrip',
       duration: '1 - 1.5 hrs',
       elevation: '+110m',
@@ -42,7 +40,6 @@ export const HikeAndCyclePage = () => {
       name: 'Mangartsko Sedlo Saddle',
       category: 'hiking',
       difficulty: 'Moderate Alpine',
-      diffColor: 'bg-amber-50 text-amber-700 border-amber-300',
       distance: '5 - 8 km ridge loops',
       duration: '2.5 - 4 hrs',
       elevation: '+450m',
@@ -56,7 +53,6 @@ export const HikeAndCyclePage = () => {
       name: 'Slap Boka Waterfall Viewpoint',
       category: 'hiking',
       difficulty: 'Moderate Climb',
-      diffColor: 'bg-blue-50 text-blue-700 border-blue-200',
       distance: '4 km roundtrip',
       duration: '1.5 hrs',
       elevation: '+230m',
@@ -74,7 +70,6 @@ export const HikeAndCyclePage = () => {
       name: 'Soča River Valley Bike Path',
       category: 'cycling',
       difficulty: 'Easy / Leisure',
-      diffColor: 'bg-river/15 text-river border-river/30',
       distance: '16 km',
       duration: '1.5 - 2 hrs',
       elevation: '+180m',
@@ -88,7 +83,6 @@ export const HikeAndCyclePage = () => {
       name: 'Lepena Valley Scenic Ride',
       category: 'cycling',
       difficulty: 'Moderate',
-      diffColor: 'bg-blue-50 text-blue-700 border-blue-200',
       distance: '24 km roundtrip',
       duration: '2.5 hrs',
       elevation: '+380m',
@@ -102,7 +96,6 @@ export const HikeAndCyclePage = () => {
       name: 'Predel Pass & Lake Predil Challenge',
       category: 'cycling',
       difficulty: 'Hard Road Cycling',
-      diffColor: 'bg-amber-50 text-amber-700 border-amber-300',
       distance: '36 km roundtrip',
       duration: '3 - 4 hrs',
       elevation: '+980m',
@@ -116,7 +109,6 @@ export const HikeAndCyclePage = () => {
       name: 'Mt. Stol Ridge MTB Singletrack',
       category: 'cycling',
       difficulty: 'Challenging Mountain Bike',
-      diffColor: 'bg-red-50 text-red-700 border-red-200',
       distance: '28 km loop',
       duration: '3.5 - 5 hrs',
       elevation: '+1,150m',
@@ -204,7 +196,7 @@ export const HikeAndCyclePage = () => {
                           ['Climb', t.elevation, Mountain],
                         ].map(([label, value, Icon]: any) => (
                           <div key={label} className="pr-3">
-                            <dt className="flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-ink-soft sm:text-[0.7rem] sm:tracking-[0.16em]">
+                            <dt className="flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-ink-soft sm:text-[0.7rem] sm:tracking-[0.16em]">
                               <Icon size={13} className="text-river" /> {label}
                             </dt>
                             <dd className="mt-1.5 text-sm font-medium text-ink">{value}</dd>

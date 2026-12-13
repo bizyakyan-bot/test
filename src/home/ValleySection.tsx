@@ -103,7 +103,7 @@ export function ValleySection() {
           >
             <span
               className={`flex flex-col items-center gap-1 font-semibold uppercase text-paper [text-shadow:0_1px_8px_rgba(20,30,26,.7)] whitespace-nowrap ${
-                pl.kind === 'town' ? 'text-[0.85rem] tracking-[0.22em]' : 'text-[0.62rem] tracking-[0.16em] opacity-90'
+                pl.kind === 'town' ? 'text-[0.85rem] tracking-[0.22em]' : 'text-[0.68rem] tracking-[0.14em]'
               }`}
             >
               {pl.label}
@@ -118,8 +118,8 @@ export function ValleySection() {
             className="absolute left-0 top-0 opacity-0 transition-opacity duration-300"
           >
             <span
-              className={`block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] shadow-sm transition-colors duration-500 ${
-                active === i ? 'bg-larch text-paper' : 'bg-paper/90 text-ink'
+              className={`block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 ${
+                active === i ? 'bg-larch text-paper shadow-[0_6px_16px_-6px_rgba(148,86,42,.6)]' : 'bg-paper/90 text-ink shadow-[0_4px_14px_-6px_rgba(28,36,32,.35)]'
               }`}
             >
               {stop.place}
@@ -130,7 +130,7 @@ export function ValleySection() {
 
       {/* Soft edge fades */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[34%] bg-gradient-to-b from-paper via-paper/55 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-linen to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 fade-up-linen" />
 
       <div className="relative z-10 h-full container-x flex flex-col justify-between pt-28 pb-10 md:pb-14 short:pt-[88px] short:pb-4 md:short:pb-4 pointer-events-none">
         <div className="max-w-xl">

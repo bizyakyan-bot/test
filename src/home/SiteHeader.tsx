@@ -64,7 +64,7 @@ export function SiteHeader() {
           />
           <span className="leading-none">
             <span className="block font-display text-[1.35rem] tracking-tight">Soča Valley</span>
-            <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.28em] opacity-70 mt-0.5">Hub · Bovec</span>
+            <span className="block text-[0.66rem] font-semibold uppercase tracking-[0.26em] opacity-80 mt-0.5">Hub · Bovec</span>
           </span>
         </Link>
 

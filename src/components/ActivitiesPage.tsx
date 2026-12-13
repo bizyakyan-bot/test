@@ -11,7 +11,7 @@ interface ActivitiesPageProps {
 
 export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({ onOpenInquiry }) => {
   return (
-    <div className="bg-transparent min-h-screen text-ink">
+    <div className="bg-transparent min-h-[100svh] text-ink">
 
       {/* Hero Banner Header */}
       <PageHero

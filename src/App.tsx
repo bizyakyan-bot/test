@@ -204,7 +204,7 @@ const AboutModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="relative w-full max-w-2xl bg-paper border border-ink/10 rounded-3xl shadow-3xl overflow-hidden max-h-[90vh] flex flex-col text-ink"
+            className="relative w-full max-w-2xl bg-paper border border-ink/10 rounded-3xl shadow-3xl overflow-hidden max-h-[90svh] flex flex-col text-ink"
           >
             <button 
               onClick={onClose}
@@ -342,7 +342,7 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
   const isHome = location.pathname === '/';
 
   return (
-    <div className="min-h-screen font-sans relative">
+    <div className="min-h-[100svh] font-sans relative">
       <CookieBanner />
 
       <a
@@ -360,7 +360,7 @@ const AppContent = ({ onOpenAbout }: { onOpenAbout: () => void }) => {
 
       <SiteHeader />
 
-      <main id="main" tabIndex={-1} className={`relative z-10 outline-none ${isHome ? '' : 'min-h-screen bg-linen text-ink'}`}>
+      <main id="main" tabIndex={-1} className={`relative z-10 outline-none ${isHome ? '' : 'min-h-[100svh] bg-linen text-ink'}`}>
         <Routes>
           <Route 
             path="/" 

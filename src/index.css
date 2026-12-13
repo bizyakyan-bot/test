@@ -280,3 +280,19 @@ html.lenis, html.lenis body { height: auto; }
 :where(.bg-pine, .bg-ink, .bg-river) :where(a, button, input, select, textarea):focus-visible {
   outline-color: var(--color-glacier);
 }
+
+/* Eased fades: a linear fade shows a hard edge where it ends; these stops follow an ease-out curve */
+.fade-up-linen {
+  background: linear-gradient(
+    to top,
+    var(--color-linen) 0%,
+    color-mix(in oklab, var(--color-linen) 85%, transparent) 19%,
+    color-mix(in oklab, var(--color-linen) 66%, transparent) 34%,
+    color-mix(in oklab, var(--color-linen) 47%, transparent) 47%,
+    color-mix(in oklab, var(--color-linen) 32%, transparent) 59%,
+    color-mix(in oklab, var(--color-linen) 18%, transparent) 72%,
+    color-mix(in oklab, var(--color-linen) 8%, transparent) 84%,
+    color-mix(in oklab, var(--color-linen) 2%, transparent) 93%,
+    transparent 100%
+  );
+}

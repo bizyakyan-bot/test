@@ -210,7 +210,7 @@ export const ProductDetailModal = ({
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             data-lenis-prevent
-            className="relative z-10 grid w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-t-[28px] md:rounded-[28px] bg-paper text-ink md:grid-cols-2"
+            className="relative z-10 grid w-full max-w-5xl max-h-[92svh] overflow-y-auto rounded-t-[28px] md:rounded-[28px] bg-paper text-ink md:grid-cols-2"
           >
             <button
               onClick={onClose}

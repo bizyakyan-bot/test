@@ -306,7 +306,7 @@ const Description = ({ text }: { text: string }) => {
         }`}
       >
         <ReactMarkdown>{text}</ReactMarkdown>
-        {!open && long && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-linen to-transparent" />}
+        {!open && long && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 fade-up-linen" />}
       </div>
       {long && (
         <button onClick={() => setOpen((v) => !v)} className="btn btn-ghost mt-6 !py-3">

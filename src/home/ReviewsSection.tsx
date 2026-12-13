@@ -37,10 +37,13 @@ export function ReviewsSection() {
           {loop.map((r, i) => (
             <figure
               key={i}
+              aria-hidden={i >= REVIEWS.length || undefined}
               className="w-[min(86vw,460px)] shrink-0 rounded-[24px] border hairline bg-linen p-8 md:p-10 flex flex-col justify-between"
             >
               <blockquote className="font-display text-xl md:text-[1.4rem] leading-snug tracking-tight text-ink">
-                “{r.text}”
+                {/* Hanging quote: the text lines up with the card edge, the mark sits in the margin. */}
+                <span aria-hidden="true" className="-ml-[0.42em]">“</span>
+                {r.text}”
               </blockquote>
               <figcaption className="mt-10 flex items-center justify-between text-sm">
                 <span className="font-semibold text-ink">{r.author}</span>
