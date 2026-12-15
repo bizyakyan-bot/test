@@ -43,13 +43,12 @@ export function ValleySection() {
   useIsoLayoutEffect(() => {
     const el = section.current;
     if (!el) return;
+    // CSS sticky does the pinning (the compositor keeps it perfectly still on phones, with no
+    // jump where the pin starts or ends); ScrollTrigger only reads how far through we are.
     const st = ScrollTrigger.create({
       trigger: el,
       start: 'top top',
-      end: () => `+=${el.offsetHeight * 2.6}`, // 100svh: stable while the mobile address bar moves
-      pin: true,
-      scrub: 1,
-      anticipatePin: 1,
+      end: 'bottom bottom',
       onUpdate: (self) => {
         progress.current = self.progress;
         const idx = Math.min(STOPS.length - 1, Math.floor(self.progress * STOPS.length * 0.999));
@@ -86,7 +85,9 @@ export function ValleySection() {
   }, []);
 
   return (
-    <section ref={section} id="valley" className="relative h-[100svh] overflow-hidden bg-[#e8e1d3] text-ink">
+    // 360svh of scroll: one screen to arrive plus 2.6 screens of flight, same pacing as before.
+    <section ref={section} id="valley" className="relative h-[360svh] bg-[#e8e1d3] text-ink">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
       <div
         ref={canvasWrap}
         className="absolute inset-0 opacity-0 transition-opacity duration-[1200ms] ease-out"
@@ -167,6 +168,7 @@ export function ValleySection() {
             ))}
           </ol>
         </div>
+      </div>
       </div>
     </section>
   );
