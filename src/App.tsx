@@ -129,32 +129,6 @@ const Home = ({
     justMounted.current = false;
   }, [hash, state, navigationType, navigate]);
 
-  // Section visibility tracking utilizing standard IntersectionObserver
-  useEffect(() => {
-    const sections = ['about', 'accommodation', 'valley', 'najem-ekoles', 'local-guide', 'reviews', 'contact'];
-    const observers = sections.map(id => {
-      const el = document.getElementById(id);
-      if (!el) return null;
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            setCurrentSection(id);
-          }
-        });
-      }, {
-        rootMargin: '-30% 0px -40% 0px' // Focus intersection triggers
-      });
-      observer.observe(el);
-      return { observer, el };
-    });
-
-    return () => {
-      observers.forEach(obs => {
-        if (obs) obs.observer.unobserve(obs.el);
-      });
-    };
-  }, [setCurrentSection]);
 
   return (
     <>

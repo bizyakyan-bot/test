@@ -22,6 +22,10 @@ export const getLenis = () => lenisInstance;
 /** Lenis smooth scroll driven by the GSAP ticker (same setup as the other BZC sites). */
 export function useSmoothScroll() {
   useEffect(() => {
+    // Phones and tablets keep their native scrolling: Lenis can't smooth touch anyway, and on
+    // iOS it fights momentum scrolling and the address bar, which makes the page hop.
+    const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (touch) return touchRefresh();
     if (prefersReducedMotion()) return;
     const lenis = new Lenis({
       duration: 1.1,
@@ -59,6 +63,36 @@ export function useSmoothScroll() {
       lenisInstance = null;
     };
   }, []);
+}
+
+/**
+ * Touch devices: never recompute scroll positions because the address bar moved (that is
+ * what makes iOS pages jump); only when the width really changes (rotation) or content grows.
+ */
+function touchRefresh() {
+  ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
+  let w = window.innerWidth;
+  let h = document.body.scrollHeight;
+  let t = 0;
+  const later = () => {
+    window.clearTimeout(t);
+    t = window.setTimeout(() => {
+      const nw = window.innerWidth;
+      const nh = document.body.scrollHeight;
+      if (nw === w && Math.abs(nh - h) < 2) return;
+      w = nw;
+      h = nh;
+      ScrollTrigger.refresh();
+    }, 250);
+  };
+  const ro = new ResizeObserver(later);
+  ro.observe(document.body);
+  window.addEventListener('resize', later);
+  return () => {
+    ro.disconnect();
+    window.removeEventListener('resize', later);
+    window.clearTimeout(t);
+  };
 }
 
 /** Smoothly scroll to an element id, accounting for the fixed header. */
